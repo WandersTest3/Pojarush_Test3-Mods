@@ -1,0 +1,17 @@
+{
+  "summary": "Add bars for saturation, exhaustion, and armor toughness! Ported By: @mizcanscripts",
+  "categories": [
+    "adventure",
+    "food",
+    "utility"
+  ],
+  "source": "",
+  "gallery": [
+    {
+      "file": "gallery-1.webp"
+    }
+  ],
+  "featured": null,
+  "license": "MIT",
+  "pojarush": "2.0.0"
+}
