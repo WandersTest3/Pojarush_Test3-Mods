@@ -15,7 +15,7 @@ thing. Every row links to the page with the detail. Anything not listed here is 
 4. The game calls the mod's **hooks**: `tick` (20 times a second, in a world), `frame` (every drawn frame), commands, chat and
    input events. The mod answers by calling API functions: draw, show, run, save, read.
 5. Every API function has a **level**. A mod needs the level of the newest function it calls; a game that is older refuses
-   it with "update Horizon". Pojarush 2.1.5 serves level 18.
+   it with "update Horizon". Pojarush 2.1.7 serves level 19.
 6. Code mods run on the 64-bit APK only. Content mods run on both.
 
 More: [concepts](01-concepts.md), [manifest and capabilities](03-manifest.md).
@@ -51,6 +51,7 @@ block or item, mod biomes, syncing registries in multiplayer.
 | Parts, skin or cape of the local player | `render` | `hide_player_parts`, `player_skin`, `set_player_cape` | 11 | [page 4](04-code-mods.md) |
 | Your own body in first person | `render` | `render::set_first_person_body`, `set_first_person_hand_hidden` | 17 | [page 4](04-code-mods.md) |
 | First-person hand animations | `render` | `render::set_hand_animations` | 18 | [page 4](04-code-mods.md) |
+| Size of the first-person arms | `render` | `render::set_hand_size` | 19 | [page 4](04-code-mods.md) |
 | A key of its own (the player can rebind it) | `input` | `input::register_key`, `input::poll` | 0 | [page 4](04-code-mods.md) |
 | The mouse wheel, the use button on its own items | `input` | `claim_wheel`, `claim_items` | 0 | [page 4](04-code-mods.md) |
 | Read movement and click keys, clicks per second | `input` | `input::mapping`, `clicks_per_second` | 0 | [page 6](06-api-cheatsheet.md) |

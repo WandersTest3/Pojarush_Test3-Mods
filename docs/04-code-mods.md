@@ -333,6 +333,7 @@ use horizon_mod_sdk::render::{self, HandAnimations};
 
 render::set_first_person_body(true);          // level 17: draw your own body in first person (head and hat left out)
 render::set_first_person_hand_hidden(false);  // level 17: true leaves out the vanilla arm (held items still draw)
+render::set_hand_size(0.75);                  // level 19: the arms' size, 1 normal, 0.25 to 2
 render::set_hand_animations(HandAnimations {  // level 18: the game keeps the last call; enabled: false gives vanilla back
     enabled: true,
     arm_holds_items: true,

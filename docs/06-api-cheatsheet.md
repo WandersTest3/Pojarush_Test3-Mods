@@ -1,7 +1,7 @@
 # 6. API cheat sheet
 
 Every function a Pojarush code mod can call, with the **API level** it arrived at (the game serves every level up to its
-own; Pojarush 2.1.5 serves **level 18**). The tables below are generated from the launcher's own reference
+own; Pojarush 2.1.7 serves **level 19**). The tables below are generated from the launcher's own reference
 (`horizon/docs/api/mods-reference.md`, itself generated from `horizon.wit` and `api_level.rs`), so the names and levels are
 exact. The full reference, with every record and enum field, is in the launcher repository:
 
@@ -33,6 +33,7 @@ In Rust, call them as `horizon_mod_sdk::<interface>::<function>`; WIT `kebab-cas
 | 16 | 1.11.28 | `input::select_hotbar`, `swap_hands` (hotbar slot and the F key) |
 | 17 | 2.1.x | `render::set_first_person_body`, `set_first_person_hand_hidden` (own body in first person) |
 | 18 | 2.1.5 | `render::set_hand_animations` (first-person hand animations) |
+| 19 | 2.1.7 | `render::set_hand_size` (size of the first-person arms) |
 
 (The "Pojarush" column is the launcher version in which the level appeared, from the launcher's commit history.)
 
@@ -176,6 +177,7 @@ Shift + click arrives as `ui_select(id, 0xFFFFFFFF)`.
 | `render::set_first_person_body` | 17 | `func(on: bool)` | Draws the local player's own body in first person: its head and hat (and anything worn on the head) are left out and the body moves back so it does not cover the camera. Custom entity models (`player.jem`) and the parts hidden with `hide_player_parts` apply to it. |
 | `render::set_first_person_hand_hidden` | 17 | `func(hidden: bool)` | Leaves out the vanilla first-person arm (the held items still draw), for a mod that shows the arms of the body instead. |
 | `render::set_hand_animations` | 18 | `func(animations: hand-animations)` | Animates the first-person hands. The game keeps the last call's values; `enabled: false` gives vanilla's hands back. Fields: `enabled`, `arm_holds_items`, and `sway`, `bob`, `breathe`, `swing`, `equip` (each 0 off to 2, 1 the default look). |
+| `render::set_hand_size` | 19 | `func(scale: f32)` | Sizes the first-person arms: 1 is the normal size, from 0.25 to 2. The game keeps the last call's value. |
 
 ### `recipes` (recipes, experimental)
 
