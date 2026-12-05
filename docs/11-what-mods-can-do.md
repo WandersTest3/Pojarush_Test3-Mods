@@ -15,7 +15,7 @@ thing. Every row links to the page with the detail. Anything not listed here is 
 4. The game calls the mod's **hooks**: `tick` (20 times a second, in a world), `frame` (every drawn frame), commands, chat and
    input events. The mod answers by calling API functions: draw, show, run, save, read.
 5. Every API function has a **level**. A mod needs the level of the newest function it calls; a game that is older refuses
-   it with "update Horizon". Pojarush 2.1.7 serves level 19.
+   it with "update Horizon". Pojarush 2.1.8 serves level 20.
 6. Code mods run on the 64-bit APK only. Content mods run on both.
 
 More: [concepts](01-concepts.md), [manifest and capabilities](03-manifest.md).
@@ -31,10 +31,13 @@ More: [concepts](01-concepts.md), [manifest and capabilities](03-manifest.md).
 | Recipes and drops | `data/<id>/recipe/` and `data/<id>/loot_table/` in the vanilla data-pack format | [page 5](05-content-mods.md) |
 | Put your block in a vanilla group (mineable with a pickaxe, for example) | add to a vanilla or `c` tag in `data/minecraft/tags/` or `data/c/tags/` | [page 5](05-content-mods.md) |
 | Your own structures in villages and other sets | worldgen JSON in your namespace plus `horizon:add_to` | [page 5](05-content-mods.md) |
+| New terrain (Tectonic style): mountains, oceans, rivers, caves | capability `worldgen`; `data/minecraft/worldgen/noise_settings/`, `density_function/` | [page 5](05-content-mods.md) |
+| New biomes (Biomes O' Plenty or Terralith style) with their colours, trees and plants | capability `worldgen`; `data/<id>/worldgen/biome/` plus `data/minecraft/dimension/overworld.json` | [page 5](05-content-mods.md) |
+| Ores, trees, plants and caves in vanilla biomes, a taller world | capability `worldgen`; vanilla's feature, carver and `dimension_type` files | [page 5](05-content-mods.md) |
 | Translated names | `assets/<id>/lang/<code>.json` | [page 5](05-content-mods.md) |
 
-Not possible with files alone: behavior (machines, custom menus, anything that reacts to use or ticks), redefining a vanilla
-block or item, mod biomes, syncing registries in multiplayer.
+Not possible with files alone: behavior (machines, anything that reacts to use or ticks), redefining a vanilla block or item,
+new dimensions, syncing registries in multiplayer. Custom menus need code (below).
 
 ### With code (code mod)
 
@@ -67,6 +70,10 @@ block or item, mod biomes, syncing registries in multiplayer.
 | Read position, health, food, dimension, time, the block under the crosshair | `game-read` | `game::get_player`, `get_clock`, `raycast` | 0, 2 | [page 6](06-api-cheatsheet.md) |
 | Recipe and item panels (a recipe viewer) | `recipes` | `recipes::all`, `items`, `known`, `place`, `give`; `browser::*` | 5, 6 | [page 6](06-api-cheatsheet.md) |
 | Players and blocks on a server | `players`, `world` | `players::*`, `world::get_block`, `set_blocks` | 1, 4 | experimental server mods: [page 4](04-code-mods.md) |
+| A menu of its own, drawn freely, also in place of the main menu | `ui`, `render`, `input` | `ui::open_canvas`, `input::poll_pointer`, `input::cursor`, `render::set_hud` | 20 | [page 4](04-code-mods.md) |
+| A video settings menu, performance presets (Sodium / Exordium style options) | `settings` | `settings::option_keys`, `get_option`, `set_option` | 20 | [page 4](04-code-mods.md) |
+| Sounds, the mod's own included | `sound` | `sound::play`, `play_at` | 20 | [page 4](04-code-mods.md) |
+| The player's status effects | `game-read` | `game::effects` | 20 | [page 6](06-api-cheatsheet.md) |
 | A log line for debugging | none | `log::write` | 0 | [page 1](01-concepts.md) |
 
 `render`, `input`, `ui` and `recipes` are experimental: also list them in `experimental = [...]` in the manifest, or the mod

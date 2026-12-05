@@ -24,12 +24,15 @@ How to read the "Evidence" column: **reference** = stated in the launcher's API 
 | New mobs, bosses, custom AI, spawning | **missing** | a data-driven `entity` interface is planned upstream (modpacks roadmap, 0.5); nothing in the mod API today |
 | Machines, block entities, per-block data | **missing** | content blocks copy a vanilla template; no per-block state beyond block states |
 | Custom container GUIs, menus with slots | **missing** | `ui` has its own screens (text, buttons, sliders, lists, items, entities), not container menus |
-| Custom drawing in menus and screens | **partial** | `render::set_hud_always` draws over menus; no per-screen drawing hooks |
+| Custom drawing in menus and screens | **available** (level 20) | `ui::open_canvas`: a whole screen the mod draws with `render` shapes, with the mouse through `input::poll_pointer`; it can replace the main menu. Vanilla's own screens cannot be changed piece by piece |
+| Performance mods (Sodium, Exordium, Lithium, FerriteCore) | **not as mods** | they rewrite Java's renderer and server; Horizon is already a native renderer, so there is nothing of theirs to patch. A mod can read and change every option (`settings`, level 20) for video menus and performance presets |
 | Custom blocks with behavior (use, break, tick) | **missing** | behavior callbacks are planned upstream (0.3 `server` interface) |
-| New dimensions and custom world generators | **partial** | data-driven structures and features can be added by content mods; custom generators cannot |
+| Terrain, biomes and world height (Tectonic, Terralith, Biomes O' Plenty style) | **available** (level 20) | content capability `worldgen` replaces vanilla's noise settings, density functions, biomes, features, carvers, level stems and dimension types; new biomes join the biome list. Not verified on a device |
+| New dimensions | **missing** | only the overworld, the Nether and the End exist |
 | Networking between client and server halves | **missing** | no `net` interface |
-| Sound: playing or adding sounds | **not in the mod API** | content mods can carry `assets/<id>/sounds`; no call to play a sound from code (not verified end to end) |
-| Reading effects, armor durability, held-item components, target health, scoreboard, ping, server address | **missing** | `game` exposes player (position, yaw, pitch, health, food, dimension), clock, raycast block, entities |
+| Sound: playing or adding sounds | **available** (level 20) | `sound::play` and `play_at`, vanilla's events or the mod's own `assets/<id>/sounds.json` (not verified on a device) |
+| Reading armor durability, held-item components, target health, scoreboard, ping, server address | **missing** | `game` exposes player (position, yaw, pitch, health, food, dimension), clock, raycast block, entities and, since level 20, status effects (`game::effects`) |
+| The game's options | **available** (level 20) | `settings::get_option`, `set_option`, `option_keys` |
 | Sending chat messages or commands as the player | **partial** | `command::run` runs a vanilla command as the player; `say` and `msg` are refused in `run_quiet` |
 | Key combinations, modifiers, mouse buttons as binds | **partial** | `register_key` takes one key id as `options.txt` writes it; a combo must be built in code from `input::mapping` and several keys (not verified for mouse-button key ids) |
 | Item tooltips, entity outlines, name tags | **missing** | tooltips are a native-mod hook (not available in the app) |

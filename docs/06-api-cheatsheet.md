@@ -1,7 +1,7 @@
 # 6. API cheat sheet
 
 Every function a Pojarush code mod can call, with the **API level** it arrived at (the game serves every level up to its
-own; Pojarush 2.1.7 serves **level 19**). The tables below are generated from the launcher's own reference
+own; Pojarush 2.1.8 serves **level 20**). The tables below are generated from the launcher's own reference
 (`horizon/docs/api/mods-reference.md`, itself generated from `horizon.wit` and `api_level.rs`), so the names and levels are
 exact. The full reference, with every record and enum field, is in the launcher repository:
 
@@ -34,6 +34,7 @@ In Rust, call them as `horizon_mod_sdk::<interface>::<function>`; WIT `kebab-cas
 | 17 | 2.1.x | `render::set_first_person_body`, `set_first_person_hand_hidden` (own body in first person) |
 | 18 | 2.1.5 | `render::set_hand_animations` (first-person hand animations) |
 | 19 | 2.1.7 | `render::set_hand_size` (size of the first-person arms) |
+| 20 | 2.1.8 | `settings` (the game's options), `sound` (play sounds), `ui::open_canvas` with `input::poll_pointer` and `input::cursor` (menus of the mod's own), `game::effects`; content capability `worldgen` |
 
 (The "Pojarush" column is the launcher version in which the level appeared, from the launcher's commit history.)
 
@@ -69,6 +70,7 @@ Shift + click arrives as `ui_select(id, 0xFFFFFFFF)`.
 | `game::raycast` | 2 | `func(distance: f32) -> option<hit>` | The first block along the player's view (fluids pass), up to `distance` blocks (at most 1024; past the loaded chunks, across the distant terrain when LOD Distance is on), as of this tick. |
 | `game::entities` | 13 | `func(distance: f32) -> list<entity>` | The entities whose position lies within `distance` blocks (at most 256) of the player, nearest first, as of this frame; empty on the title screen. |
 | `game::hitboxes_shown` | 13 | `func() -> bool` | The hitboxes are shown (F3+B). |
+| `game::effects` | 20 | `func() -> list<effect>` | The player's status effects as of this tick (`id`, `amplifier` 0 for level I, `duration` in ticks or -1, `ambient`, `visible`); empty on the title screen. |
 
 ### `chat` (chat)
 
@@ -122,6 +124,7 @@ Shift + click arrives as `ui_select(id, 0xFFFFFFFF)`.
 | `ui::set_title_button` | 11 | `func(label: string)` | An icon button (the mod's icon, this label as its name) in the title screen's and pause menu's icon rows, as Mod Menu adds; empty takes it away. |
 | `ui::set_video_button` | 11 | `func(label: string)` | A full-width button at the top of Options > Video Settings with this label (as Iris's "Shader Packs..."); empty takes it away. |
 | `ui::open_mod_list` | 11 | `func()` | Opens the game's Mod Menu screen (API level 11): the installed mods in a list with their icons, the picked one's details, links and settings. |
+| `ui::open_canvas` | 20 | `func(title: string)` | Opens a screen that is all the mod's: the game draws nothing on it, the mod draws it with `render::set_hud` and `set_hud_always(true)` and hears the mouse through `input::poll_pointer` and `input::cursor`. Esc leaves it (`ui-events.closed`). It opens on the title screen too, so a mod can replace the main menu. |
 
 ### `input` (input, experimental)
 
@@ -140,6 +143,8 @@ Shift + click arrives as `ui_select(id, 0xFFFFFFFF)`.
 | `input::open_inventory` | 15 | `func()` | Opens the player's inventory screen at the end of the tick, as the inventory key does (vanilla opens it without a packet). |
 | `input::close_inventory` | 15 | `func()` | Closes the player's inventory screen at the end of the tick, as Esc does (`ServerboundContainerClosePacket` for the player's menu). |
 | `input::select_hotbar` | 16 | `func(slot: u32) -> result<_, string>` | Selects hotbar slot `slot` (0 to 8) at the end of the tick, as the number keys do (the server learns of it with the next `ServerboundSetCarriedItemPacket`). |
+| `input::poll_pointer` | 20 | `func() -> list<pointer-event>` | Mouse buttons on the mod's canvas since the last call (`x`, `y` in GUI pixels, `button` 0 left / 1 right / 2 middle, `pressed`); a tap on the phone is the left button. |
+| `input::cursor` | 20 | `func() -> option<tuple<f32, f32>>` | Where the cursor is in GUI pixels while a screen is open; none while playing. |
 | `input::swap_hands` | 16 | `func()` | Swaps the main hand with the off hand at the end of the tick, as the swap-hands key (F) does: on a server it sends `ServerboundPlayerActionPacket` SWAP_ITEM_WITH_OFFHAND and the server answers with both slots. |
 
 ### `render` (render, experimental)
@@ -196,6 +201,21 @@ Shift + click arrives as `ui_select(id, 0xFFFFFFFF)`.
 | `browser::set_items` | 6 | `func(items: list<stack>)` | The panel's items, at most 8192 (an empty list hides the panel). |
 | `browser::set_recipes` | 6 | `func(title: string, tabs: list<stack>, tab: u32, recipes: list<recipe-view>)` | Shows these recipes in the panel instead of its items, as many as fit a page, under `title` and a back button, with a row of `tabs` (each an icon; `tab` is the selected one) between them; an empty list of recipes show... |
 | `browser::poll` | 6 | `func() -> list<event>` | What the player did on the panel since the last poll, at most 256 kept. |
+
+### `settings` (settings)
+
+| Rust call | Level | WIT signature | What it does |
+|---|---|---|---|
+| `settings::option_keys` | 20 | `func() -> list<string>` | Every option's key, as `options.txt` writes it (`renderDistance`, `graphicsMode`, `maxFps`, `particles`, `key_key.jump`...). |
+| `settings::get_option` | 20 | `func(key: string) -> option<string>` | An option's value as `options.txt` writes it (`12`, `true`, `"fancy"`), as of this tick; none for an unknown key. |
+| `settings::set_option` | 20 | `func(key: string, value: string) -> result<_, string>` | Changes an option as the Options screens do: applied after the hook (reloading what it needs) and saved. Enums also by name, lists as JSON. Error for an unknown key or more than 64 changes in one hook; a value the game refuses is logged. |
+
+### `sound` (sound)
+
+| Rust call | Level | WIT signature | What it does |
+|---|---|---|---|
+| `sound::play` | 20 | `func(event: string, volume: f32, pitch: f32)` | Plays a sound event to the player without distance (as menu clicks): vanilla's (`minecraft:entity.experience_orb.pickup`) or the mod's own from `assets/<id>/sounds.json`. Volume 0 to 4, pitch 0.5 to 2, at most 64 a hook. |
+| `sound::play_at` | 20 | `func(event: string, x: f64, y: f64, z: f64, volume: f32, pitch: f32)` | The same from a point in the world, quieter with distance. |
 
 ### `players` (players)
 

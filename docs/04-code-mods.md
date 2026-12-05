@@ -333,7 +333,7 @@ use horizon_mod_sdk::render::{self, HandAnimations};
 
 render::set_first_person_body(true);          // level 17: draw your own body in first person (head and hat left out)
 render::set_first_person_hand_hidden(false);  // level 17: true leaves out the vanilla arm (held items still draw)
-render::set_hand_size(0.75);                  // level 19: the arms' size, 1 normal, 0.25 to 2
+render::set_hand_size(0.75);                  // level 19: the arms' size, 0.25 to 2 (0.75: Punchy's proportions)
 render::set_hand_animations(HandAnimations {  // level 18: the game keeps the last call; enabled: false gives vanilla back
     enabled: true,
     arm_holds_items: true,
@@ -347,6 +347,54 @@ render::set_hand_animations(HandAnimations {  // level 18: the game keeps the la
 
 Each strength runs from 0 (off) to 2; 1 is the default look. Examples: `pojarush-firstperson` and `pojarush-punchy`, each with a
 key to turn it on or off and strengths on a settings page. Both were compiled and unit-tested, not tried on a device.
+
+## Pattern: a settings menu or a performance preset (capability `settings`, level 20)
+
+A mod reads every option of the game and changes any of them as the Options screens do: a Sodium-style video menu of its own,
+a "battery saver" key, presets per world.
+
+```rust
+use horizon_mod_sdk::settings;
+
+let distance: u32 = settings::get_option("renderDistance").and_then(|v| v.parse().ok()).unwrap_or(8);
+settings::set_option("renderDistance", "6")?;         // applied after the hook, then saved
+settings::set_option("particles", "2")?;              // 0 all, 1 decreased, 2 minimal
+settings::set_option("maxFps", "60")?;
+for key in settings::option_keys() { /* every options.txt key */ }
+```
+
+`options.txt`'s keys and value forms are vanilla's; enums also take their names. A value the game refuses is written to the log.
+
+## Pattern: sounds (capability `sound`, level 20)
+
+```rust
+use horizon_mod_sdk::sound;
+
+sound::play("minecraft:entity.experience_orb.pickup", 1.0, 1.2);   // to the player
+sound::play("mymod:alarm", 1.0, 1.0);                               // assets/mymod/sounds.json + .ogg in the package
+sound::play_at("minecraft:block.note_block.bell", x, y, z, 2.0, 1.0);
+```
+
+## Pattern: a menu of the mod's own (canvas, level 20)
+
+`ui::open_canvas` gives the mod a whole screen: the game draws nothing on it, the mod draws every pixel with `render` shapes
+and handles the mouse itself. It also opens on the title screen, so a mod can replace the main menu (call it from `init`
+or from the title button).
+
+```rust
+use horizon_mod_sdk::{input, render, ui};
+
+ui::open_canvas("My menu");
+render::set_hud_always(true);                         // its shapes stay over menus and the title screen
+render::set_hud(&shapes);                             // background, buttons, text, sprites, items
+for e in input::poll_pointer() {                      // in tick or frame
+    if e.pressed && e.button == 0 && button_rect.contains(e.x, e.y) { /* clicked */ }
+}
+let hover = input::cursor();                          // Some((x, y)) while a screen is open
+```
+
+Esc closes it and calls `ui_closed`; `ui::close_screen` closes it from the mod. Needs `ui`, `render` and `input`
+(experimental). Not verified on a device.
 
 ## Pattern: server mods (`api = "0.3"`, experimental)
 

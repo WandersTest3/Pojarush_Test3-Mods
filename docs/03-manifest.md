@@ -55,6 +55,9 @@ The player reads the right column before turning a mod on. List only what the mo
 | `render` | **yes** | `render`: shapes, HUD, zoom, shake, models, world shapes | draw on your screen, shake and zoom the camera |
 | `input` | **yes** | `input`: own keys, mouse wheel, held item, inventory, screens | see the keys you hold and your clicks, take over the use button on its own items and the mouse wheel, and add keys |
 | `recipes` | **yes** | `recipes`: recipes and items for recipe viewers | read the game's recipes and items and which recipes you know, place recipes in your crafting grid and, in creative mode, give you items |
+| `settings` | no | `settings`: read and change the game's options (level 20) | read and change the game's options |
+| `sound` | no | `sound`: play sounds to the player (level 20) | play sounds to you |
+| `worldgen` | no | content only, with `registries`: replace vanilla's `data/minecraft/worldgen/`, `dimension/` and `dimension_type/` files (level 20) | change how new terrain, biomes and structures are generated in your worlds |
 | `players` | no | server mods: see and message players | see who is on the server and message them |
 | `world` | no | server mods: read and change blocks | read and change the world's blocks |
 

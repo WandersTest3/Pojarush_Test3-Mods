@@ -116,6 +116,45 @@ To add to structure sets or template pools that are not the mod's own, a set or 
 Structures and worldgen JSON from the mod join the game's worldgen bundles. See the launcher repository's
 `horizon/docs/mods.md` and `horizon/docs/modpacks.md` for the data formats in full.
 
+## Terrain, biomes and world height (capability `worldgen`)
+
+With `capabilities = ["registries", "worldgen"]` (Pojarush 2.1.8, level 20) a content mod may also **replace** vanilla's own
+world generation files, the way data packs such as Tectonic, Terralith or Biomes O' Plenty's biomes do on Java:
+
+| Folder | What it changes | Example mod |
+|---|---|---|
+| `data/minecraft/worldgen/noise_settings/`, `density_function/`, `noise/` | the shape of the terrain: mountains, oceans, rivers, caves, sea level | Tectonic-style terrain |
+| `data/minecraft/worldgen/biome/` | a vanilla biome's colours, features, mobs | biome tweaks |
+| `data/<id>/worldgen/biome/` | **new biomes** with their own grass, foliage, water and sky colours | Biomes O' Plenty-style biomes |
+| `data/minecraft/dimension/overworld.json` | which biomes the overworld places and where (a `multi_noise` biome source listing yours with climate parameters) | Terralith-style biome mods |
+| `data/minecraft/dimension_type/` | the world's height (`min_y`, `height`, `logical_height`) | taller worlds |
+| `data/minecraft/worldgen/configured_feature/`, `feature/`, `placed_feature/`, `carver/` and the structure folders | ores, trees, plants, caves, structures | ore, tree and structure mods |
+| `data/<id>/worldgen/...` | the mod's own features, trees, carvers and structures, which its biomes list | |
+
+How it works: the mod's files take the place of vanilla's in the game's world generator, and its level stems and dimension
+types become a data pack of the mod's own under every world's data packs (a world's own data packs still win). Only **new
+chunks** use them: explore past the generated area or make a new world. New biomes join the game's biome list after the
+vanilla ones; the vanilla ids never move.
+
+A Tectonic-style terrain mod, in short:
+
+```text
+my_terrain/
+  horizon-mod.toml        # id = "my_terrain", api = "0.2", capabilities = ["registries", "worldgen"]
+  data/minecraft/worldgen/noise_settings/overworld.json
+  data/minecraft/worldgen/density_function/overworld/...   # the shapes your noise settings use
+  data/minecraft/dimension_type/overworld.json             # optional: a taller world
+```
+
+A biome mod adds `data/<id>/worldgen/biome/<name>.json` (the 26.3 biome format: `temperature`, `downfall`, `effects` with the
+colours, `attributes`, `features` per step, spawns), the features its biomes list, its blocks, and
+`data/minecraft/dimension/overworld.json` with a `minecraft:multi_noise` biome source that names every biome (vanilla's
+and yours) with its climate parameters.
+
+Rules: files must be in the **26.3** format (a file from an older Minecraft version may stop the world from loading: the
+game says which pack and file); a world's own data packs override the mods; the generator log (`logs/latest.log`, "data
+pack worldgen") lists what it left out. Not yet: new dimensions besides the three vanilla ones. Not verified on a device.
+
 ## Check it
 
 ```sh
