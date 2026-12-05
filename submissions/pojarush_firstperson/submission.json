@@ -1,0 +1,16 @@
+{
+  "summary": "Shows your own body in first person: the head and hat are hidden and the body is moved back so it never covers the camera. Works with Custom Entity Models such",
+  "categories": [],
+  "source": "https://github.com/WandersTest3/Pojarush_Test3/tree/main/horizon/mods/pojarush-firstperson",
+  "gallery": [
+    {
+      "file": "gallery-1.png"
+    },
+    {
+      "file": "gallery-2.png"
+    }
+  ],
+  "featured": null,
+  "license": "MIT",
+  "pojarush": "2.0.0"
+}

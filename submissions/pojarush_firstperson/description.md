@@ -1,0 +1,1 @@
+Shows your own body in first person: the head and hat are hidden and the body is moved back so it never covers the camera. Works with Custom Entity Models such as Fresh Animations: Player Extension. The vanilla hand is replaced by the body's own. F6 turns it on or off.
