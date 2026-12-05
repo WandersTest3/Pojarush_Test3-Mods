@@ -85,7 +85,7 @@ Reading one is the quickest way to learn a pattern. All are in the launcher repo
 | `pojarush-3dskinlayers` | models built in code and attached to the player |
 | `pojarush-geckodemo` | GeckoLib-style models and animations |
 | `pojarush-firstperson` | your own body in first person |
-| `pojarush-punchy` | first-person hand animations with a strength for each |
+| `pojarush-punchy` (PR Punshi) | first-person hand animations with a strength for each |
 | `combat-hitboxes` | shapes in the world, reading entities |
 | `pojarush-lib` | a helper crate: config, settings pages, translations, keys, HUD panel |
 

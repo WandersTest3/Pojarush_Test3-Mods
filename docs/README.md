@@ -48,7 +48,7 @@ All in the launcher repository, folder `horizon/mods/`
 | `pojarush-modmenu` | `ui` entity widgets, columns, a title-screen button |
 | `pojarush-shaders` | shader pack shortcuts and a Video Settings button |
 | `pojarush-firstperson` | your own body in first person (`set_first_person_body`) |
-| `pojarush-punchy` | first-person hand animations with a strength for each (`set_hand_animations`) |
+| `pojarush-punchy` (PR Punshi) | first-person hand animations with a strength for each (`set_hand_animations`) |
 | `pojarush-3dskinlayers` | models built in code and attached to the player |
 | `pojarush-geckodemo` | GeckoLib-style models and animations |
 | `combat-hitboxes` | drawing shapes in the world, reading entities |
