@@ -73,7 +73,7 @@ is refused. The exact signature of every function is in [page 6](06-api-cheatshe
 
 ### Mods already made
 
-Reading one is the quickest way to learn a pattern. All are in the launcher repository, folder `horizon/mods/`.
+Reading one is the quickest way to learn a pattern. All are in the launcher repository, folder `horizon/mods/`. Since Pojarush 2.1.6, `pojarush-zoom`, `pojarush-fps`, `pojarush-modmenu` and `pojarush-shaders` are part of the launcher: they always run, are left out of the Mods list, and the FPS counter and Zoom are set in the launcher's Graphics page. A copy of one of them in `horizon-mods/` is removed.
 
 | Mod | Shows |
 |---|---|
