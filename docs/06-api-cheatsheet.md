@@ -1,7 +1,7 @@
 # 6. API cheat sheet
 
 Every function a Pojarush code mod can call, with the **API level** it arrived at (the game serves every level up to its
-own; Pojarush 2.1.9 serves **level 21**). The tables below are generated from the launcher's own reference
+own; Pojarush 2.1.12 serves **level 22**). The tables below are generated from the launcher's own reference
 (`horizon/docs/api/mods-reference.md`, itself generated from `horizon.wit` and `api_level.rs`), so the names and levels are
 exact. The full reference, with every record and enum field, is in the launcher repository:
 
@@ -36,6 +36,7 @@ In Rust, call them as `horizon_mod_sdk::<interface>::<function>`; WIT `kebab-cas
 | 19 | 2.1.7 | `render::set_hand_size` (size of the first-person arms) |
 | 20 | 2.1.8 | `settings` (the game's options), `sound` (play sounds), `ui::open_canvas` with `input::poll_pointer` and `input::cursor` (menus of the mod's own), `game::effects`; content capability `worldgen` |
 | 21 | 2.1.9 | server mods: `server_commands::run` (any vanilla command), `entities::nearby` (the mobs the server simulates), `items::count/take/give`, `menus::open/set_items/close` (chest-shaped menus), and the hooks `block_used`, `menu_clicked`, `menu_closed` |
+| 22 | 2.1.12 | `input::aim` (turns the view, as a mouse move does) and `input::attack` (one click of the attack button) |
 
 (The "Pojarush" column is the launcher version in which the level appeared, from the launcher's commit history.)
 
@@ -147,6 +148,8 @@ Shift + click arrives as `ui_select(id, 0xFFFFFFFF)`.
 | `input::poll_pointer` | 20 | `func() -> list<pointer-event>` | Mouse buttons on the mod's canvas since the last call (`x`, `y` in GUI pixels, `button` 0 left / 1 right / 2 middle, `pressed`); a tap on the phone is the left button. |
 | `input::cursor` | 20 | `func() -> option<tuple<f32, f32>>` | Where the cursor is in GUI pixels while a screen is open; none while playing. |
 | `input::swap_hands` | 16 | `func()` | Swaps the main hand with the off hand at the end of the tick, as the swap-hands key (F) does: on a server it sends `ServerboundPlayerActionPacket` SWAP_ITEM_WITH_OFFHAND and the server answers with both slots. |
+| `input::aim` | 22 | `func(yaw: f32, pitch: f32)` | Turns the player's view to `yaw` and `pitch` (degrees, as `game.player` reads them; pitch limited to -90 to 90) at the end of the tick, as a mouse move does. Skipped while a screen is open. The last call of a tick wins. |
+| `input::attack` | 22 | `func()` | Clicks the attack button once at the end of the tick, as the left click does: hits what the crosshair is on or starts breaking the block, with the usual cooldowns. Skipped while a screen is open or for a spectator. At most one a tick. |
 
 ### `render` (render, experimental)
 
