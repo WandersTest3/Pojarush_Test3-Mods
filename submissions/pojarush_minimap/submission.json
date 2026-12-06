@@ -1,0 +1,13 @@
+{
+  "summary": "A map of the world around you in a corner of the screen. Press N to show or hide it. Settings for corner, size, zoom, rotation and shape.",
+  "categories": [
+    "hud",
+    "utility"
+  ],
+  "source": "https://github.com/allan164091-hash/pojarush-minimap/tree/main",
+  "gallery": [],
+  "featured": null,
+  "license": "Unlicense",
+  "pojarush": "2.0.0",
+  "changelog": "Observação:Provavelmente ele só funcionará na versão 3.0.0 porque a 2.0.0 não tem suporte pra desenha map e atualizar em tempo real."
+}
