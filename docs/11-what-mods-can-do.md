@@ -15,7 +15,7 @@ thing. Every row links to the page with the detail. Anything not listed here is 
 4. The game calls the mod's **hooks**: `tick` (20 times a second, in a world), `frame` (every drawn frame), commands, chat and
    input events. The mod answers by calling API functions: draw, show, run, save, read.
 5. Every API function has a **level**. A mod needs the level of the newest function it calls; a game that is older refuses
-   it with "update Horizon". Pojarush 2.1.8 serves level 20.
+   it with "update Horizon". Pojarush 2.1.9 serves level 21.
 6. Code mods run on the 64-bit APK only. Content mods run on both.
 
 More: [concepts](01-concepts.md), [manifest and capabilities](03-manifest.md).

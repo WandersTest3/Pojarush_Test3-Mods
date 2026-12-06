@@ -60,6 +60,10 @@ The player reads the right column before turning a mod on. List only what the mo
 | `worldgen` | no | content only, with `registries`: replace vanilla's `data/minecraft/worldgen/`, `dimension/` and `dimension_type/` files (level 20) | change how new terrain, biomes and structures are generated in your worlds |
 | `players` | no | server mods: see and message players | see who is on the server and message them |
 | `world` | no | server mods: read and change blocks | read and change the world's blocks |
+| `server-commands` | no | server mods (level 21): `server_commands::run` runs any vanilla command with operator rights | run any vanilla command on the server with operator rights: summon and move mobs, change the world, give effects |
+| `entities` | no | server mods (level 21): `entities::nearby` lists the mobs the server simulates | see the mobs the server simulates and where they are |
+| `items` | no | server mods (level 21): count, take and give the plain items players carry | count, take and give the plain items players carry |
+| `menus` | no | server mods (level 21): chest-shaped menus a mod fills and hears | open chest-shaped menus for players and hear their clicks |
 
 `log::write` needs no capability.
 

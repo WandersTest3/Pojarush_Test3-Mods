@@ -21,15 +21,15 @@ How to read the "Evidence" column: **reference** = stated in the launcher's API 
 
 | Idea | Status | Notes |
 |---|---|---|
-| New mobs, bosses, custom AI, spawning | **missing** | a data-driven `entity` interface is planned upstream (modpacks roadmap, 0.5); nothing in the mod API today |
-| Machines, block entities, per-block data | **missing** | content blocks copy a vanilla template; no per-block state beyond block states |
-| Custom container GUIs, menus with slots | **missing** | `ui` has its own screens (text, buttons, sliders, lists, items, entities), not container menus |
+| New mobs, bosses, custom AI, spawning | **partial** (level 21, server mods) | a vanilla mob named by the mod and driven each tick through `entities::nearby` and `server_commands::run` (movement, effects, data, summoning). Not a new entity type: no model, sounds or pathfinding goals of its own. Not verified on a device |
+| Machines, block entities, per-block data | **partial** (level 21, server mods) | a block of the game plus state the mod keeps in `storage`, `block_used` to open it and `menus` for its screen. No block entity of the mod's own: nothing ticks per block by itself, so the mod keeps its list of machines. Not verified on a device |
+| Custom container GUIs, menus with slots | **partial** (level 21, server mods) | `menus::open`: a chest-shaped menu of 1 to 6 rows the mod fills and every click reaches the mod. Not a furnace or a window of its own with a progress arrow; client mods' `ui` screens are not containers |
 | Custom drawing in menus and screens | **available** (level 20) | `ui::open_canvas`: a whole screen the mod draws with `render` shapes, with the mouse through `input::poll_pointer`; it can replace the main menu. Vanilla's own screens cannot be changed piece by piece |
 | Performance mods (Sodium, Exordium, Lithium, FerriteCore) | **not as mods** | they rewrite Java's renderer and server; Horizon is already a native renderer, so there is nothing of theirs to patch. A mod can read and change every option (`settings`, level 20) for video menus and performance presets |
-| Custom blocks with behavior (use, break, tick) | **missing** | behavior callbacks are planned upstream (0.3 `server` interface) |
+| Custom blocks with behavior (use, break, tick) | **partial** (level 21, server mods) | `block_used`, `block_broken`, `block_placed` and `tick` reach a server mod, which acts with `world`, `items` and `server_commands`. The block's own use still happens |
 | Terrain, biomes and world height (Tectonic, Terralith, Biomes O' Plenty style) | **available** (level 20) | content capability `worldgen` replaces vanilla's noise settings, density functions, biomes, features, carvers, level stems and dimension types; new biomes join the biome list. Not verified on a device |
-| New dimensions | **missing** | only the overworld, the Nether and the End exist |
-| Networking between client and server halves | **missing** | no `net` interface |
+| New dimensions | **missing** | only the overworld, the Nether and the End exist; the engine's dimensions are a fixed set, so no mod API can add one |
+| Networking between client and server halves | **partial** | no `net` interface or binary channel. Text works with what exists: a client mod runs the server mod's command with `command::run_quiet`, and the server mod answers with `players::tell`, which a client mod with `chat` can read. Not verified on a device |
 | Sound: playing or adding sounds | **available** (level 20) | `sound::play` and `play_at`, vanilla's events or the mod's own `assets/<id>/sounds.json` (not verified on a device) |
 | Reading armor durability, held-item components, target health, scoreboard, ping, server address | **missing** | `game` exposes player (position, yaw, pitch, health, food, dimension), clock, raycast block, entities and, since level 20, status effects (`game::effects`) |
 | The game's options | **available** (level 20) | `settings::get_option`, `set_option`, `option_keys` |
@@ -38,7 +38,7 @@ How to read the "Evidence" column: **reference** = stated in the launcher's API 
 | Item tooltips, entity outlines, name tags | **missing** | tooltips are a native-mod hook (not available in the app) |
 | Moving arbitrary inventory slots | **partial** | `input::swap_offhand(slot)` swaps slots 0-35 with the off hand; no general slot-to-slot moves, drops, or crafting actions |
 | Recipe viewers | **available** | `recipes` and `browser` interfaces (experimental), for item and recipe panels |
-| Server mods (`api = "0.3"`, `side = "server"`) | **experimental** | the SDK has `ServerMod`; whether and how the app runs them on its integrated server is **not verified** |
+| Server mods (`api = "0.3"`, `side = "server"`) | **experimental** | run on the integrated server in single player and on a server; commands, block and chat events, joins, `tick`, and from level 21 menus, items, mobs and commands. Checked by the engine's tests and the registry trial, **not on a device** |
 | Multiplayer registry sync for content mods | **missing** | single player and the integrated server first |
 | Redefining a vanilla block or item | **refused** | a content mod may only add |
 

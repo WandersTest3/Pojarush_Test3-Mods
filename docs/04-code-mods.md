@@ -399,8 +399,56 @@ Esc closes it and calls `ui_closed`; `ui::close_screen` closes it from the mod. 
 ## Pattern: server mods (`api = "0.3"`, experimental)
 
 The SDK has a `server` module (`ServerMod`, `export_server_mod!`, typed command arguments, player and block events) for mods that
-run where the world is simulated. This tutorial's examples are client mods. A server mod is not covered by device testing
-here; read `sdk/horizon-mod-sdk/src/lib.rs` and the `horizon-server-mod` world in the reference before relying on it.
+run where the world is simulated: the integrated server in single player, or a server. Set `side = "server"`, `api = "0.3"` and the
+capabilities you use. `examples/workshop` is a complete one; it was run through the registry's trial and the engine's tests, **not on a
+device**.
+
+### Machines and menus (level 21)
+
+A block of the game is the machine; the mod keeps what it knows in `storage` and listens for `block_used`. A chest-shaped menu is its
+screen: the mod fills it with `menus::open` and decides every click, because no click moves an item by itself.
+
+```rust
+fn block_used(&mut self, player: &Player, _pos: BlockPos, _face: &str, state: &str, held: Option<&str>) {
+    if state.starts_with("minecraft:lodestone") && held.is_none() {
+        menus::open(&player.id, "Compactor", 3, &slots(player)).ok();
+    }
+}
+
+fn menu_clicked(&mut self, player: &Player, slot: i32, _inventory: Option<u32>, _button: u8, _shift: bool) {
+    if slot == 13 {
+        let taken = items::take(&player.id, "minecraft:iron_ingot", 18);
+        items::give(&player.id, "minecraft:iron_block", taken / 9);
+        menus::set_items(&player.id, &slots(player)).ok();
+    }
+}
+```
+
+`block_used` hears the click; it does not take it, so use a block that does nothing when clicked (a lodestone, a plain
+block) or accept that its own screen also opens. `items` works on plain items (no name, enchantments or damage). `menu_clicked`
+counts the menu's slots first (27 for 3 rows), then the player's inventory under it. Capabilities: `players`, `storage`, `items`, `menus`.
+
+### Mobs with behaviour of your own (level 21)
+
+Summon a vanilla mob with a name, then run it from `tick`: `entities::nearby` finds it by its `name`, and
+`server_commands::run` changes it (`tp`, `effect`, `data merge entity`, `summon`). The Sentinel of the example is an iron golem named
+`Sentinel`; each second the mod gives regeneration to every player within 12 blocks of one.
+
+```rust
+fn tick(&mut self, tick: u64) {
+    if tick % 20 != 0 { return; }
+    for player in players::online() {
+        let near = entities::nearby(&player.dimension, player.x, player.y, player.z, 12.0);
+        if near.iter().any(|e| e.name.as_deref() == Some("Sentinel")) {
+            server_commands::run(&format!("effect give {} minecraft:regeneration 3 0 true", player.id), None, 2).ok();
+        }
+    }
+}
+```
+
+At most 64 commands a hook and 2,048 characters a command. The command runs after the hook returns, as the player named (or the first
+one online) with the operator level you give. A mob made this way is a vanilla mob: it keeps vanilla's model, sounds and goals; the
+mod adds to what it does or takes its AI off (`NoAI:1b`) and moves it itself. It is not a new entity type.
 
 ## Gotchas
 
