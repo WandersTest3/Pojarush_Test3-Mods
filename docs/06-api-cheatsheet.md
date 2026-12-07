@@ -1,7 +1,7 @@
 # 6. API cheat sheet
 
 Every function a Pojarush code mod can call, with the **API level** it arrived at (the game serves every level up to its
-own; Pojarush 2.1.12 serves **level 22**). The tables below are generated from the launcher's own reference
+own; Pojarush 2.1.13 serves **level 23**). The tables below are generated from the launcher's own reference
 (`horizon/docs/api/mods-reference.md`, itself generated from `horizon.wit` and `api_level.rs`), so the names and levels are
 exact. The full reference, with every record and enum field, is in the launcher repository:
 
@@ -37,6 +37,7 @@ In Rust, call them as `horizon_mod_sdk::<interface>::<function>`; WIT `kebab-cas
 | 20 | 2.1.8 | `settings` (the game's options), `sound` (play sounds), `ui::open_canvas` with `input::poll_pointer` and `input::cursor` (menus of the mod's own), `game::effects`; content capability `worldgen` |
 | 21 | 2.1.9 | server mods: `server_commands::run` (any vanilla command), `entities::nearby` (the mobs the server simulates), `items::count/take/give`, `menus::open/set_items/close` (chest-shaped menus), and the hooks `block_used`, `menu_clicked`, `menu_closed` |
 | 22 | 2.1.12 | `input::aim` (turns the view, as a mouse move does) and `input::attack` (one click of the attack button) |
+| 23 | 2.1.13 | `render::set_hand_offset` (moves the first-person arms) |
 
 (The "Pojarush" column is the launcher version in which the level appeared, from the launcher's commit history.)
 
@@ -187,6 +188,7 @@ Shift + click arrives as `ui_select(id, 0xFFFFFFFF)`.
 | `render::set_first_person_hand_hidden` | 17 | `func(hidden: bool)` | Leaves out the vanilla first-person arm (the held items still draw), for a mod that shows the arms of the body instead. |
 | `render::set_hand_animations` | 18 | `func(animations: hand-animations)` | Animates the first-person hands. The game keeps the last call's values; `enabled: false` gives vanilla's hands back. Fields: `enabled`, `arm_holds_items`, and `sway`, `bob`, `breathe`, `swing`, `equip` (each 0 off to 2, 1 the default look). |
 | `render::set_hand_size` | 19 | `func(scale: f32)` | Sizes the first-person arms: 1 is the normal size, from 0.25 to 2. The game keeps the last call's value. |
+| `render::set_hand_offset` | 23 | `func(x: f32, y: f32, z: f32)` | Moves the first-person arms and what they hold by `x` (outwards), `y` (up) and `z` (backwards), in blocks from -1 to 1, the right arm's way; the left arm mirrors it. Applies to vanilla's hands too. The game keeps the last call's value. |
 
 ### `recipes` (recipes, experimental)
 
