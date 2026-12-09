@@ -1,7 +1,7 @@
 # 6. API cheat sheet
 
 Every function a Pojarush code mod can call, with the **API level** it arrived at (the game serves every level up to its
-own; Pojarush 2.1.13 serves **level 23**). The tables below are generated from the launcher's own reference
+own; Pojarush 2.1.14 serves **level 24**). The tables below are generated from the launcher's own reference
 (`horizon/docs/api/mods-reference.md`, itself generated from `horizon.wit` and `api_level.rs`), so the names and levels are
 exact. The full reference, with every record and enum field, is in the launcher repository:
 
@@ -38,6 +38,7 @@ In Rust, call them as `horizon_mod_sdk::<interface>::<function>`; WIT `kebab-cas
 | 21 | 2.1.9 | server mods: `server_commands::run` (any vanilla command), `entities::nearby` (the mobs the server simulates), `items::count/take/give`, `menus::open/set_items/close` (chest-shaped menus), and the hooks `block_used`, `menu_clicked`, `menu_closed` |
 | 22 | 2.1.12 | `input::aim` (turns the view, as a mouse move does) and `input::attack` (one click of the attack button) |
 | 23 | 2.1.13 | `render::set_hand_offset` (moves the first-person arms) |
+| 24 | 2.1.14 | `game::stacks` (wear, names, enchantments), `game::selected_slot`, `game::status`, `game::camera`, `game::world_info`, `game::block`, `game::tab_list`, `chat::send`, `input::press`, `input::use_item`, `input::drop_item`, `input::clipboard`, `input::set_clipboard`, `input::screenshot` |
 
 (The "Pojarush" column is the launcher version in which the level appeared, from the launcher's commit history.)
 
@@ -74,12 +75,20 @@ Shift + click arrives as `ui_select(id, 0xFFFFFFFF)`.
 | `game::entities` | 13 | `func(distance: f32) -> list<entity>` | The entities whose position lies within `distance` blocks (at most 256) of the player, nearest first, as of this frame; empty on the title screen. |
 | `game::hitboxes_shown` | 13 | `func() -> bool` | The hitboxes are shown (F3+B). |
 | `game::effects` | 20 | `func() -> list<effect>` | The player's status effects as of this tick (`id`, `amplifier` 0 for level I, `duration` in ticks or -1, `ambient`, `visible`); empty on the title screen. |
+| `game::stacks` | 24 | `func() -> list<stack>` | The player's stacks with `damage`, `max-damage` (0 for items that do not wear), the anvil `name` and `enchanted`; slots as `input::inventory` (36 to 39 armour, 40 off hand). |
+| `game::selected_slot` | 24 | `func() -> u32` | The selected hotbar slot, 0 to 8. |
+| `game::status` | 24 | `func() -> option<player-status>` | Health, max health, absorption, food, saturation, air, armour points, XP level and progress, game mode, on ground, sneaking, sprinting, swimming, flying, gliding, in water, in lava, on fire, sleeping, velocity, fall distance. |
+| `game::camera` | 24 | `func() -> camera-view` | The perspective (first person, third person back or front) and the FOV option. |
+| `game::world_info` | 24 | `func() -> option<world-state>` | Dimension, rain, thunder, hardcore, multiplayer and the server address. |
+| `game::block` | 24 | `func(x: s32, y: s32, z: s32) -> option<string>` | The block state the client has at a position of the player's dimension; none where no chunk is loaded. |
+| `game::tab_list` | 24 | `func() -> list<tab-entry>` | The player list: name, UUID, ping and game mode. |
 
 ### `chat` (chat)
 
 | Rust call | Level | WIT signature | What it does |
 |---|---|---|---|
 | `chat::show` | 0 | `func(text: string)` | Shown in chat after the mod's name, like a system message. |
+| `chat::send` | 24 | `func(text: string)` | Says it as the player typing it does: a message, or a command with `/`; up to 256 characters, one a tick. |
 
 ### `hud` (hud)
 
@@ -151,6 +160,12 @@ Shift + click arrives as `ui_select(id, 0xFFFFFFFF)`.
 | `input::swap_hands` | 16 | `func()` | Swaps the main hand with the off hand at the end of the tick, as the swap-hands key (F) does: on a server it sends `ServerboundPlayerActionPacket` SWAP_ITEM_WITH_OFFHAND and the server answers with both slots. |
 | `input::aim` | 22 | `func(yaw: f32, pitch: f32)` | Turns the player's view to `yaw` and `pitch` (degrees, as `game.player` reads them; pitch limited to -90 to 90) at the end of the tick, as a mouse move does. Skipped while a screen is open. The last call of a tick wins. |
 | `input::attack` | 22 | `func()` | Clicks the attack button once at the end of the tick, as the left click does: hits what the crosshair is on or starts breaking the block, with the usual cooldowns. Skipped while a screen is open or for a spectator. At most one a tick. |
+| `input::press` | 24 | `func(mapping: string, down: bool) -> result<_, string>` | Holds or lets go of `key.forward`, `key.left`, `key.back`, `key.right`, `key.jump`, `key.sneak` or `key.sprint`. |
+| `input::use_item` | 24 | `func()` | One click of the use button at the end of the tick. |
+| `input::drop_item` | 24 | `func(all: bool)` | Q, or Ctrl+Q with `all`. |
+| `input::clipboard` | 24 | `func() -> string` | What the game would paste. |
+| `input::set_clipboard` | 24 | `func(text: string)` | Copies up to 4096 characters. |
+| `input::screenshot` | 24 | `func()` | F2. |
 
 ### `render` (render, experimental)
 
