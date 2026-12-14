@@ -1,0 +1,1 @@
+First person animations inspired by Java first-person animation mods: the hands sway when you turn, bob as you walk and breathe while you stand, swords slash, tools chop, the empty hand punches, switching items lowers and turns the hand, and the arm holds every item. Every animation has a strength in the settings. F8 turns it on or off.
