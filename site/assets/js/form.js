@@ -347,7 +347,7 @@ export function stepsView(app, title, checkKey) {
   return (key, status) => { app.querySelector(`[data-step="${key}"]`).className = status; };
 }
 
-export async function sendPR(app, cfg, { root, id, title, message, files, mark, onDone, again }) {
+export async function sendPR(app, cfg, { root, id, title, message, files, mark, onDone, again, wait = true }) {
   const outcome = html => { app.querySelector("#outcome").innerHTML = html; };
   const upstream = cfg.repo;
   const [upOwner] = upstream.split("/");
@@ -403,6 +403,11 @@ export async function sendPR(app, cfg, { root, id, title, message, files, mark, 
     step = "check";
     mark("check", "now");
     const prLink = `<a class="btn" href="${esc(pr.html_url)}" target="_blank" rel="noopener">${esc(t("up_viewPr"))}</a>`;
+    if (!wait) {
+      mark("check", "done");
+      outcome(onDone(prLink));
+      return;
+    }
     const deadline = Date.now() + 10 * 60 * 1000;
     while (Date.now() < deadline) {
       await sleep(6000);

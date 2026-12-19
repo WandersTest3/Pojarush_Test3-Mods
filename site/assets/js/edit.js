@@ -102,6 +102,7 @@ function notice(html, error = false) {
       message: `Delete ${id}${meta.delete_mod ? "" : ` ${meta.delete_versions[0]}`}`,
       files: all,
       mark,
+      wait: false,
       again: `<a class="btn primary" href="mod.html?id=${encodeURIComponent(id)}">${esc(t("edit_back"))}</a>`,
       onDone: prLink => `<div class="notice box"><p>${esc(t("edit_deleted"))}</p><div class="mod-actions">
         <a class="btn primary" href="./">${esc(t("backToList"))}</a>${prLink}</div></div>`

@@ -49,6 +49,7 @@ function confirmDelete(h, cfg) {
       message: `Delete HUD ${h.id}`,
       files: [["meta.json", new TextEncoder().encode(JSON.stringify({ delete: true }) + "\n").buffer]],
       mark,
+      wait: false,
       again: `<a class="btn" href="hud.html?id=${encodeURIComponent(h.id)}">${esc(t("close"))}</a>`,
       onDone: () => `<div class="notice box"><p>${esc(t("hud_deleted"))}</p><div class="mod-actions"><a class="btn primary" href="huds.html">${esc(t("kind_huds"))}</a></div></div>`
     });
