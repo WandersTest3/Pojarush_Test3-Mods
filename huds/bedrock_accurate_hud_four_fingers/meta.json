@@ -1,0 +1,8 @@
+{
+  "name": "Bedrock Accurate Hud (four-fingers)",
+  "summary": "Adds buttons similar to those in Minecraft Bedrock.",
+  "description": "",
+  "launchers": [
+    "pojarush"
+  ]
+}
