@@ -1,68 +1,79 @@
 name: Site
 
-# The site lives in WandersTest3/Pojarush_Test3. This keeps its old address alive: the pages lead to
-# the new one, and index.json, which launchers up to 3.0.2 read from here, is a copy of the new
-# site's. While the new address is not published, the whole site is served here instead.
+# The mods and HUDs site (site/README.md). One workflow does it all: it handles what people sent
+# (issues titled "[site] ...", opened by the site), builds the pages and publishes them. A run
+# handles every open request, so when GitHub drops a waiting run for a newer one, nothing is lost.
 on:
+  issues:
+    types: [opened]
   push:
     branches: [main]
-    paths: ['.github/workflows/site.yml']
+    paths:
+      - 'site/**'
+      - 'docs/**'
+      - '.github/workflows/site.yml'
   schedule:
-    - cron: '9,39 * * * *'
+    - cron: '23 */3 * * *'
   workflow_dispatch:
 
-permissions:
-  contents: read
-  pages: write
-  id-token: write
-
-concurrency:
-  group: pages
-  cancel-in-progress: false
-
-env:
-  SOURCE: WandersTest3/Pojarush_Test3
-  NEW: https://wanderstest3.github.io/Pojarush_Test3/
-  OLD: https://wanderstest3.github.io/Pojarush_Test3-Mods/
+permissions: {}
 
 jobs:
   site:
+    if: github.event_name != 'issues' || startsWith(github.event.issue.title, '[site] ')
     runs-on: ubuntu-latest
     timeout-minutes: 15
+    # On the job, so that an ordinary issue, which skips it, never takes a waiting run's place.
+    concurrency:
+      group: site
+      cancel-in-progress: false
+    permissions:
+      contents: write
+      issues: write
+      pages: write
+      id-token: write
     environment:
       name: github-pages
       url: ${{ steps.deploy.outputs.page_url }}
+    env:
+      GH_TOKEN: ${{ github.token }}
+      REPO: ${{ github.repository }}
+      SITE_DATA: ${{ github.workspace }}/site-data
     steps:
       - uses: actions/checkout@v4
         with:
-          repository: ${{ env.SOURCE }}
           ref: main
-          persist-credentials: false
           sparse-checkout: |
             site
-            docs/mods
+            docs
 
       - uses: actions/checkout@v4
         with:
-          repository: ${{ env.SOURCE }}
           ref: site-data
           path: site-data
-          persist-credentials: false
+
+      - name: Handle what was sent
+        run: |
+          git -C site-data config user.name "github-actions[bot]"
+          git -C site-data config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          pip install --quiet --disable-pip-version-check pillow
+          python3 site/scripts/submissions.py
 
       - name: Build
-        env:
-          GH_TOKEN: ${{ github.token }}
-          SITE_DATA: ${{ github.workspace }}/site-data
+        id: build
         run: |
-          if curl -fsS --retry 3 -o /dev/null "${NEW}state.json"; then
-            python3 site/scripts/build_site.py _site --site-url "$NEW" --redirect-to "$NEW"
-          else
-            python3 site/scripts/build_site.py _site --site-url "$OLD"
-          fi
+          python3 site/scripts/build_site.py _site
+          echo "pages=$(gh api "repos/$REPO" --jq .has_pages)" >> "$GITHUB_OUTPUT"
+
+      - name: Pages is off
+        if: steps.build.outputs.pages != 'true'
+        run: echo "::notice::Turn GitHub Pages on to publish the site here (Settings, Pages, Source, GitHub Actions)."
 
       - uses: actions/upload-pages-artifact@v3
+        if: steps.build.outputs.pages == 'true'
         with:
           path: _site
 
       - uses: actions/deploy-pages@v4
         id: deploy
+        if: steps.build.outputs.pages == 'true'

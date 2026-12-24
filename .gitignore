@@ -1,2 +1,6 @@
-sdk/horizon-mod-sdk/target/
-sdk/horizon-mod-sdk/Cargo.lock
+.pojarush/
+_site/
+site-data/
+__pycache__/
+target/
+Cargo.lock

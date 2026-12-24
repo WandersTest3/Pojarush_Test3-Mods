@@ -1,20 +1,18 @@
-# Pojarush Mods has moved
+# Pojarush Mods
 
-The site, the tutorials and the examples are now in the launcher's repository:
+The mods and HUDs site of the [Pojarush](https://github.com/WandersTest3/Pojarush_Test3) launcher, and the tutorials for making mods.
 
-- **Site:** https://wanderstest3.github.io/Pojarush_Test3/
-- **Mod tutorials and examples:** https://github.com/WandersTest3/Pojarush_Test3/tree/main/docs/mods
-- **How the site works:** https://github.com/WandersTest3/Pojarush_Test3/tree/main/site
+- **Site:** https://wanderstest3.github.io/Pojarush_Test3-Mods/
+- **Mod tutorials:** [`docs/`](docs/README.md)
+- **Examples:** [`examples/`](examples/README.md)
+- **How the site works:** [`site/README.md`](site/README.md)
 
-## What stays here
-
-| What | Why |
+| Folder | What |
 |---|---|
-| `.github/workflows/site.yml` | The old address leads to the new one and keeps a copy of `index.json` for launchers up to 3.0.2 |
-| `worker/`, `wrangler.toml` | The Cloudflare Worker of the GitHub sign-in is published from here |
-| `sdk/` | A light copy (MIT) of the SDK of Pojarush's API, for mods that take it by git |
-| Releases | Files published before the move |
+| `docs/` | The mod tutorials, also shown on the site as the Guide |
+| `examples/` | Six small mods, one for each kind |
+| `sdk/` | A light copy (MIT) of the SDK of Pojarush's API |
+| `site/` | The site, its bot and the program that checks mods |
+| `worker/` | The Cloudflare Worker of the GitHub sign-in |
 
-Don't delete this repository or turn its Pages off: signing in and older launchers depend on them.
-
-Send mods and HUDs on the site. Pull requests here are no longer read.
+Send mods and HUDs on the site. Pull requests with them are no longer read.
