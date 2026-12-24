@@ -1,12 +1,15 @@
 name: Site
 
+# The site lives in WandersTest3/Pojarush_Test3. This keeps its old address alive: the pages lead to
+# the new one, and index.json, which launchers up to 3.0.2 read from here, is a copy of the new
+# site's. While the new address is not published, the whole site is served here instead.
 on:
   push:
     branches: [main]
+    paths: ['.github/workflows/site.yml']
   schedule:
-    - cron: "17 */6 * * *"
+    - cron: '9,39 * * * *'
   workflow_dispatch:
-  workflow_call:
 
 permissions:
   contents: read
@@ -17,30 +20,49 @@ concurrency:
   group: pages
   cancel-in-progress: false
 
+env:
+  SOURCE: WandersTest3/Pojarush_Test3
+  NEW: https://wanderstest3.github.io/Pojarush_Test3/
+  OLD: https://wanderstest3.github.io/Pojarush_Test3-Mods/
+
 jobs:
-  build:
+  site:
     runs-on: ubuntu-latest
+    timeout-minutes: 15
+    environment:
+      name: github-pages
+      url: ${{ steps.deploy.outputs.page_url }}
     steps:
       - uses: actions/checkout@v4
         with:
+          repository: ${{ env.SOURCE }}
           ref: main
-      - id: inspector
-        uses: ./.github/actions/inspector
-      - name: Build site
+          persist-credentials: false
+          sparse-checkout: |
+            site
+            docs/mods
+
+      - uses: actions/checkout@v4
+        with:
+          repository: ${{ env.SOURCE }}
+          ref: site-data
+          path: site-data
+          persist-credentials: false
+
+      - name: Build
         env:
           GH_TOKEN: ${{ github.token }}
-          INSPECT: ${{ steps.inspector.outputs.path }}
-        run: python3 scripts/build_site.py _site
+          SITE_DATA: ${{ github.workspace }}/site-data
+        run: |
+          if curl -fsS --retry 3 -o /dev/null "${NEW}state.json"; then
+            python3 site/scripts/build_site.py _site --site-url "$NEW" --redirect-to "$NEW"
+          else
+            python3 site/scripts/build_site.py _site --site-url "$OLD"
+          fi
+
       - uses: actions/upload-pages-artifact@v3
         with:
           path: _site
 
-  deploy:
-    needs: build
-    runs-on: ubuntu-latest
-    environment:
-      name: github-pages
-      url: ${{ steps.deployment.outputs.page_url }}
-    steps:
-      - id: deployment
-        uses: actions/deploy-pages@v4
+      - uses: actions/deploy-pages@v4
+        id: deploy

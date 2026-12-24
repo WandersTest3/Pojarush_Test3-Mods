@@ -448,6 +448,10 @@ interface ui {
     /// 4294967295)` (`0xFFFFFFFF`) for them, and the mod sets its default
     /// and pushes fresh widgets. Others take Shift + click as a plain click.
     set-resets: func(ids: list<u32>);
+    /// Whether the mod's settings page lets the world show through, neither
+    /// darkened nor blurred, to see what the settings change while they are
+    /// set (API level 30). Off until the mod turns it on.
+    set-settings-see-through: func(see-through: bool);
     /// The game's selected language code, lowercase (`en_us`, `pt_br`), for
     /// mods that translate their widgets.
     language: func() -> string;
@@ -833,9 +837,36 @@ interface render {
     /// wins) leave the camera vanilla's. With several mods, the strongest
     /// zoom counts.
     set-zoom: func(zoom: zoom);
+    /// Where the camera looks from, as F5 cycles it (`game.camera` reads it).
+    enum perspective {
+        first-person,
+        /// Behind the player (F5 once).
+        third-person-back,
+        /// In front of the player, looking at them (F5 twice).
+        third-person-front,
+    }
+    /// Switches the camera to `perspective`, as F5 does, at the end of the
+    /// mod's call; F5 goes on cycling from it (API level 28).
+    set-perspective: func(perspective: perspective);
+    /// Where the third-person camera stands, in blocks from the player's eyes,
+    /// in the camera's own space: `right` to the right of the view, `up` above
+    /// it, `back` behind it. In front view the camera faces the player, so its
+    /// right is the player's left.
+    record camera-offset {
+        right: f32,
+        up: f32,
+        back: f32,
+    }
+    /// Puts the third-person camera (both views) at `offset` until the next
+    /// call, in place of the camera distance; none gives the vanilla camera
+    /// back. Blocks in the way pull it in towards the eyes, as they pull in
+    /// the vanilla camera. First person ignores it. Each part is clamped to
+    /// -32 to 32 blocks. With several mods, the first loaded mod's offset counts
+    /// (API level 28).
+    set-camera-offset: func(offset: option<camera-offset>);
     /// Where a mod's model stands: its feet in world coordinates, its yaw and
     /// pitch in degrees, and its size (1 = as modelled).
-    /// First-person hand animations in the style of Punchy (API level 18).
+    /// First-person hand animations in the style of PR Punshi (API level 18).
     /// Each strength is 0 (off) to 2, 1 the default look.
     record hand-animations {
         /// Turns every animation below on or off.
@@ -904,7 +935,7 @@ interface render {
     set-hand-animations: func(animations: hand-animations);
     /// Sizes the first-person arms and what they hold (API level 19), from
     /// 0.05 to 2; 0.75 leaves them as they are (with the arm holding items
-    /// it gives Punchy's proportions). It applies to vanilla's hands too.
+    /// it gives PR Punshi's proportions). It applies to vanilla's hands too.
     /// The game keeps the last call's value.
     set-hand-size: func(scale: f32);
     /// Moves the first-person arms and what they hold by `x` (outwards),
@@ -912,6 +943,12 @@ interface render {
     /// way; the left arm mirrors it. It applies to vanilla's hands too. The
     /// game keeps the last call's value (API level 23).
     set-hand-offset: func(x: f32, y: f32, z: f32);
+    /// Turns the first-person arms and what they hold about their shoulders,
+    /// in degrees from -90 to 90, the right arm's way (the left one mirrors
+    /// it): `pitch` raises the arm, `yaw` opens it outwards (negative brings it
+    /// in, straighter), `roll` twists it outwards. It applies to vanilla's
+    /// hands too. The game keeps the last call's value (API level 29).
+    set-hand-rotation: func(pitch: f32, yaw: f32, roll: f32);
     /// Whether the local player's skin has slim (3 pixel) arms.
     player-skin-slim: func() -> bool;
     /// The local player's skin as drawn: 64x64 RGBA, row by row; none before a
@@ -1011,6 +1048,9 @@ interface render {
         /// Pictures shown per drawn frame: 0 picks them from the frame time
         /// and the display's refresh rate, 1 is off, 2 to 6 that many. The
         /// pictures between two drawn frames move the camera between them.
+        /// Flags over the count: 0x100 keeps entities as the drawn frame has
+        /// them (no smearing), 0x200 pauses the generation while the drawn
+        /// frame rate is too low for it to pay off.
         frame-generation: u32,
     }
     /// Draws the world smaller and rebuilds it at the screen's size, sharpens
