@@ -1,6 +1,6 @@
 import { ICONS, chrome, config, esc, markdown, t } from "./core.js";
 
-chrome("docs");
+chrome("home");
 const app = document.getElementById("app");
 const raw = new URLSearchParams(location.search).get("p") || "";
 const page = /^[a-z0-9-]{1,64}$/.test(raw) ? raw : "";
@@ -9,7 +9,7 @@ const START = "01-start-here";
 const LOCAL = "https://docs.invalid/";
 
 function docsHref(name) {
-  return name ? `docs.html?p=${name}` : "docs.html";
+  return name ? `./?p=${name}` : "./";
 }
 
 function localTag(name) {
@@ -51,7 +51,7 @@ async function main() {
   const note = document.documentElement.lang.startsWith("en") ? "" : `<p class="muted">${esc(t("docs_note"))}</p>`;
   const prev = at > 0 ? `<a class="btn" href="${esc(docsHref(pages[at - 1].page))}">${ICONS.left}<span>${esc(t("docs_prev"))}: ${esc(pages[at - 1].title)}</span></a>` : "";
   const next = at >= 0 && at < pages.length - 1 ? `<a class="btn" href="${esc(docsHref(pages[at + 1].page))}">${esc(t("docs_next"))}: ${esc(pages[at + 1].title)}${ICONS.right}</a>` : "";
-  const all = page ? `<a class="btn" href="docs.html">${esc(t("docs_all"))}</a>` : "";
+  const all = page ? `<a class="btn" href="./">${esc(t("docs_all"))}</a>` : "";
 
   app.innerHTML = `<article class="docs">
     ${note}${lead}

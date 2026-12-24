@@ -215,7 +215,7 @@ export function modCard(m) {
 export function noMods() {
   return `<div class="empty invite"><p>${esc(t("noMods"))}</p><div class="mod-actions">
     <a class="btn primary" href="upload.html">${ICONS.upload}${esc(t("nav_upload"))}</a>
-    <a class="btn" href="docs.html">${ICONS.book}${esc(t("docs_title"))}</a></div></div>`;
+    <a class="btn" href="./">${ICONS.book}${esc(t("docs_title"))}</a></div></div>`;
 }
 
 export function hudCard(h, launchers) {
@@ -333,7 +333,6 @@ export function chrome(active) {
       ${link("profile", user ? profileHref(user.login) : "#", user?.avatar_url ? `<img class="avatar" src="${esc(user.avatar_url)}" alt="">` : ICONS.user, t("nav_account"))}
     </nav>
     <div class="top-actions">
-      <a class="top-btn" href="docs.html" aria-label="${esc(t("nav_docs"))}">${ICONS.book}<span>${esc(t("nav_docs"))}</span></a>
       <label class="top-btn" title="${esc(LANGS[lang].name)}">${ICONS.globe}<select aria-label="Language">${Object.entries(LANGS)
         .map(([k, v]) => `<option value="${k}"${k === lang ? " selected" : ""}>${esc(v.name)}</option>`).join("")}</select></label>
     </div>`;
