@@ -1,0 +1,28 @@
+{
+  "id": "cryogenic_starter_pojarush",
+  "name": "Cryogenic Starter (Pojarush)",
+  "summary": "Pojarush HUD compatible with CryogenicLauncher",
+  "description": "• This HUD was specifically designed as a default for the Cryogenic Launcher, but it also works normally in Pojarush.",
+  "owners": [
+    "RussoViller"
+  ],
+  "files": {
+    "controls": {
+      "name": "cryogenic_starter_pojarush.json",
+      "url": "https://github.com/WandersTest3/Pojarush_Test3-Mods/releases/download/hud-cryogenic_starter_pojarush/cryogenic_starter_pojarush.json",
+      "size": 24795,
+      "sha256": "29076cb66b66f5f791db27edd177227d065b06771fe2a99c028189bc0457f2be"
+    },
+    "icons": null
+  },
+  "previews": [
+    "huds/cryogenic_starter_pojarush/p-5e170f7297.webp"
+  ],
+  "thumb": "huds/cryogenic_starter_pojarush/t-a77fb657a6.webp",
+  "created": "2026-12-02T20:45:27Z",
+  "updated": "2026-12-02T20:45:27Z",
+  "launchers": [
+    "cryogenic",
+    "pojarush"
+  ]
+}
