@@ -16,6 +16,8 @@
   "maxCategories": 3,
   "defaultGame": "26.3",
   "pojarushVersions": [
+    "3.0.4",
+    "3.0.3",
     "3.0.2",
     "3.0.0",
     "2.0.0"
