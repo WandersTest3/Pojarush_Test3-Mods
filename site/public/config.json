@@ -12,6 +12,7 @@
   "maxHudJsonMiB": 1,
   "maxHudZipMiB": 5,
   "maxHudImages": 5,
+  "maxHudsPerPerson": 3,
   "maxCategories": 3,
   "defaultGame": "26.3",
   "pojarushVersions": [

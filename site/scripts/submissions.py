@@ -25,8 +25,8 @@ from pathlib import Path, PurePosixPath
 from PIL import Image
 
 from common import (
-    CONFIG, DATA, FILES_TAG, ID_RE, KEEP_DONE, REGISTRY, STATE, VERSION_RE, clean, gh, https, read_json, release_of,
-    run, write_json,
+    CONFIG, DATA, FILES_TAG, ID_RE, KEEP_DONE, REGISTRY, STATE, VERSION_RE, clean, gh, https, load_huds, read_json,
+    release_of, run, write_json,
 )
 
 Image.MAX_IMAGE_PIXELS = 40_000_000
@@ -493,6 +493,9 @@ def hud(req):
         shutil.rmtree(assets, ignore_errors=True)
         return Result(f"{existing['name']}: deleted", f"{SITE_URL}huds.html", drop=[f["url"] for f in existing["files"].values() if f])
 
+    most = CONFIG["maxHudsPerPerson"]
+    if not existing and sum(req.author.lower() in [o.lower() for o in h["owners"]] for h in load_huds()) >= most:
+        raise Reject(f"You already have {most} HUDs on the site, the most each person can have. Update or delete one of them.")
     name = clean(meta.get("name"), 60, True)
     summary = clean(meta.get("summary"), 160, True)
     if not name:
@@ -528,7 +531,9 @@ def hud(req):
         if thumb is None:
             small = webp_bytes(img, 800)
             thumb = (f"t-{digest(small)}.webp", small)
-    if existing and {n for n, _ in images} <= {Path(x).name for x in existing.get("previews", [])}:
+    # The launcher draws the image from the controls themselves: it only stays the same when nothing in sight changed.
+    drawn = meta.get("picture") == "launcher"
+    if existing and not drawn and {n for n, _ in images} <= {Path(x).name for x in existing.get("previews", [])}:
         raise Reject("To update a HUD you must send an updated HUD image. The image sent is the same as the current one.")
     pictures = dict([*images, thumb])
     sync_files(assets, "*", pictures)

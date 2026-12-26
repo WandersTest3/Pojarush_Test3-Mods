@@ -130,7 +130,7 @@ class Bot(unittest.TestCase):
         self.assertEqual([a, b], read_json(DATA / "state.json")["done"])
 
     def test_one_run_handles_every_request(self):
-        numbers = [self.hud(id=f"hud_{i}") for i in range(4)]
+        numbers = [self.hud(author=f"ana{i}", id=f"hud_{i}") for i in range(4)]
         bot.main()
         self.assertTrue(all(self.gh.answers[n].startswith("✅") for n in numbers))
 
@@ -144,6 +144,28 @@ class Bot(unittest.TestCase):
         bot.main()
         record = read_json(REGISTRY / "huds" / "my_hud.json")
         self.assertEqual([record["files"]["controls"]["name"]], list(self.gh.assets))
+
+    def test_an_image_of_the_launcher_may_stay_the_same(self):
+        self.hud()
+        bot.main()
+        same = self.hud(controls=b'{"controls": [2]}', picture="launcher")
+        bot.main()
+        self.assertTrue(self.gh.answers[same].startswith("✅"), self.gh.answers[same])
+
+    def test_each_person_has_three(self):
+        for i in range(3):
+            self.hud(id=f"hud_{i}")
+        other = self.hud(author="bob", id="bobs")
+        fourth = self.hud(author="Ana", id="hud_3")
+        update = self.hud(id="hud_0", color="blue")
+        bot.main()
+        self.refused(fourth, "already have 3 HUDs")
+        self.assertTrue(self.gh.answers[other].startswith("✅"))
+        self.assertTrue(self.gh.answers[update].startswith("✅"))
+        self.gh.send("ana", "huds", "hud_1", {"delete": True})
+        again = self.hud(id="hud_3")
+        bot.main()
+        self.assertTrue(self.gh.answers[again].startswith("✅"), self.gh.answers[again])
 
     def test_others_cannot_touch_it(self):
         self.hud()

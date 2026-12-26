@@ -182,5 +182,10 @@ async function post() {
     const h = huds.find(x => x.id === editId);
     if (h?.owners.some(o => o.toLowerCase() === auth.user.login.toLowerCase())) { existing = h; s.launchers = new Set(h.launchers || []); }
   }
+  const mine = huds.filter(h => h.owners.some(o => o.toLowerCase() === auth.user.login.toLowerCase()));
+  if (!existing && mine.length >= cfg.maxHudsPerPerson) {
+    return notice(`<h1 class="page-title">${esc(t("uh_title"))}</h1><p>${esc(t("uh_limit", { n: cfg.maxHudsPerPerson }))}</p>
+      <div class="mod-actions">${mine.map(h => `<a class="btn" href="hud.html?id=${encodeURIComponent(h.id)}">${esc(h.name)}</a>`).join("")}</div>`);
+  }
   form();
 })();

@@ -30,6 +30,10 @@ sent again.
 Issues are used because GitHub stopped running `pull_request_target` workflows in public repositories in December 2026, which is
 how the site received files before.
 
+The Pojarush launcher sends HUDs the same way. The player signs in at `launcher-login.html`, which gives the sign-in back to
+the launcher closed with a key that only that launcher has. Each person can have `maxHudsPerPerson` HUDs (`config.json`): the
+bot refuses one more, and an update is always welcome.
+
 ## Setting it up
 
 1. **Pages:** Settings > Pages > Source: **GitHub Actions**. Then Actions > **Site** > Run workflow.

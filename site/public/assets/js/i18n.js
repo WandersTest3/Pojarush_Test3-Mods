@@ -16,6 +16,12 @@ export const LANGS = {
 
 export const STRINGS = {
   en: {
+    "uh_limit": "You already have {n} HUDs on the site, the most each person can have. Update or delete one of them.",
+    "ll_title": "Sign in to Pojarush",
+    "ll_why": "You will be able to post your HUDs, see the ones you posted and update them without leaving the launcher.",
+    "ll_open": "Open Pojarush",
+    "ll_wrong": "Open this page from the launcher: Controls > Post on the site.",
+    "ll_done": "Signed in as {login}. Tap the button to go back to the launcher.",
     "uh_openPage": "Open HUD page",
     "search": "Search mods...",
     "sortBy": "Sort by:",
@@ -296,6 +302,12 @@ export const STRINGS = {
     "loginWhy": "Sign in to upload mods and HUDs. The site keeps your files in a small repository of your GitHub account (pojarush-uploads) and sends them to the bot from there."
   },
   pt_br: {
+    "uh_limit": "Você já tem {n} HUDs no site, o máximo por pessoa. Atualize ou apague uma delas.",
+    "ll_title": "Entrar no Pojarush",
+    "ll_why": "Você vai poder postar as suas HUDs, ver as que já postou e atualizar tudo sem sair do launcher.",
+    "ll_open": "Abrir o Pojarush",
+    "ll_wrong": "Abra esta página pelo launcher: Controles > Postar no site.",
+    "ll_done": "Você entrou como {login}. Toque no botão para voltar ao launcher.",
     "uh_openPage": "Abrir página da HUD",
     "search": "Pesquisar mods...",
     "sortBy": "Ordenar por:",
@@ -576,6 +588,12 @@ export const STRINGS = {
     "loginWhy": "Entre para enviar mods e HUDs. O site guarda os seus arquivos em um pequeno repositório da sua conta do GitHub (pojarush-uploads) e os entrega ao robô a partir dele."
   },
   pt_pt: {
+    "uh_limit": "Já tem {n} HUD no site, o máximo por pessoa. Atualize ou apague uma delas.",
+    "ll_title": "Iniciar sessão no Pojarush",
+    "ll_why": "Vai poder publicar as suas HUD, ver as que já publicou e atualizá-las sem sair do launcher.",
+    "ll_open": "Abrir o Pojarush",
+    "ll_wrong": "Abra esta página a partir do launcher: Controlos > Publicar no site.",
+    "ll_done": "Iniciou sessão como {login}. Toque no botão para voltar ao launcher.",
     "sort_downloads": "Transferências",
     "downloads": "{n} transferências",
     "loadError": "Não foi possível carregar a lista de mods. Verifique a ligação e recarregue a página.",
@@ -626,6 +644,12 @@ export const STRINGS = {
     "loginWhy": "Inicie sessão para enviar mods e HUDs. O site guarda os seus ficheiros num pequeno repositório da sua conta do GitHub (pojarush-uploads) e entrega-os ao robô a partir dele."
   },
   es: {
+    "uh_limit": "Ya tienes {n} HUD en el sitio, el máximo por persona. Actualiza o borra una de ellas.",
+    "ll_title": "Iniciar sesión en Pojarush",
+    "ll_why": "Podrás publicar tus HUD, ver las que ya publicaste y actualizarlas sin salir del launcher.",
+    "ll_open": "Abrir Pojarush",
+    "ll_wrong": "Abre esta página desde el launcher: Controles > Publicar en el sitio.",
+    "ll_done": "Has iniciado sesión como {login}. Toca el botón para volver al launcher.",
     "uh_launchers": "Launchers (selecciona uno o más)",
     "uh_needLauncher": "Selecciona al menos un launcher para esta HUD.",
     "hud_launchers": "Funciona en",
@@ -818,6 +842,12 @@ export const STRINGS = {
     "loginWhy": "Inicia sesión para subir mods y HUD. El sitio guarda tus archivos en un pequeño repositorio de tu cuenta de GitHub (pojarush-uploads) y se los entrega al bot desde ahí."
   },
   fr: {
+    "uh_limit": "Vous avez déjà {n} HUD sur le site, le maximum par personne. Mettez-en un à jour ou supprimez-en un.",
+    "ll_title": "Se connecter à Pojarush",
+    "ll_why": "Vous pourrez publier vos HUD, voir ceux que vous avez publiés et les mettre à jour sans quitter le launcher.",
+    "ll_open": "Ouvrir Pojarush",
+    "ll_wrong": "Ouvrez cette page depuis le launcher : Contrôles > Publier sur le site.",
+    "ll_done": "Connecté en tant que {login}. Touchez le bouton pour revenir au launcher.",
     "uh_launchers": "Lanceurs (sélectionnez-en un ou plusieurs)",
     "uh_needLauncher": "Sélectionnez au moins un lanceur pour ce HUD.",
     "hud_launchers": "Fonctionne sur",
@@ -1010,6 +1040,12 @@ export const STRINGS = {
     "loginWhy": "Connectez-vous pour envoyer des mods et des HUD. Le site garde vos fichiers dans un petit dépôt de votre compte GitHub (pojarush-uploads) et les transmet au robot depuis celui-ci."
   },
   de: {
+    "uh_limit": "Du hast schon {n} HUDs auf der Website, mehr sind pro Person nicht möglich. Aktualisiere oder lösche eins davon.",
+    "ll_title": "Bei Pojarush anmelden",
+    "ll_why": "Du kannst deine HUDs veröffentlichen, die bereits veröffentlichten ansehen und sie aktualisieren, ohne den Launcher zu verlassen.",
+    "ll_open": "Pojarush öffnen",
+    "ll_wrong": "Öffne diese Seite im Launcher: Steuerung > Auf der Website veröffentlichen.",
+    "ll_done": "Angemeldet als {login}. Tippe auf den Knopf, um zum Launcher zurückzukehren.",
     "uh_launchers": "Launcher (eins oder mehrere auswählen)",
     "uh_needLauncher": "Wähle mindestens einen Launcher für dieses HUD.",
     "hud_launchers": "Funktioniert mit",
@@ -1202,6 +1238,12 @@ export const STRINGS = {
     "loginWhy": "Melde dich an, um Mods und HUDs hochzuladen. Die Website legt deine Dateien in einem kleinen Repository deines GitHub-Kontos ab (pojarush-uploads) und übergibt sie von dort dem Bot."
   },
   nl: {
+    "uh_limit": "Je hebt al {n} HUD's op de site, het maximum per persoon. Werk er een bij of verwijder er een.",
+    "ll_title": "Inloggen bij Pojarush",
+    "ll_why": "Je kunt je HUD's plaatsen, zien welke je al hebt geplaatst en ze bijwerken zonder de launcher te verlaten.",
+    "ll_open": "Pojarush openen",
+    "ll_wrong": "Open deze pagina vanuit de launcher: Besturing > Op de site plaatsen.",
+    "ll_done": "Ingelogd als {login}. Tik op de knop om terug te gaan naar de launcher.",
     "uh_launchers": "Launchers (selecteer één of meer)",
     "uh_needLauncher": "Selecteer minstens één launcher voor deze HUD.",
     "hud_launchers": "Werkt op",
@@ -1394,6 +1436,12 @@ export const STRINGS = {
     "loginWhy": "Meld je aan om mods en HUD's te uploaden. De site bewaart je bestanden in een kleine repository van je GitHub-account (pojarush-uploads) en geeft ze van daaruit aan de bot."
   },
   it: {
+    "uh_limit": "Hai già {n} HUD sul sito, il massimo per persona. Aggiornane o eliminane una.",
+    "ll_title": "Accedi a Pojarush",
+    "ll_why": "Potrai pubblicare le tue HUD, vedere quelle già pubblicate e aggiornarle senza uscire dal launcher.",
+    "ll_open": "Apri Pojarush",
+    "ll_wrong": "Apri questa pagina dal launcher: Controlli > Pubblica sul sito.",
+    "ll_done": "Accesso effettuato come {login}. Tocca il pulsante per tornare al launcher.",
     "uh_launchers": "Launcher (selezionane uno o più)",
     "uh_needLauncher": "Seleziona almeno un launcher per questo HUD.",
     "hud_launchers": "Funziona su",
@@ -1526,6 +1574,12 @@ export const STRINGS = {
     "loginWhy": "Accedi per caricare mod e HUD. Il sito tiene i tuoi file in un piccolo repository del tuo account GitHub (pojarush-uploads) e li passa al bot da lì."
   },
   ru: {
+    "uh_limit": "У вас уже {n} HUD на сайте, это максимум на человека. Обновите или удалите один из них.",
+    "ll_title": "Вход в Pojarush",
+    "ll_why": "Вы сможете публиковать свои HUD, видеть уже опубликованные и обновлять их, не выходя из лаунчера.",
+    "ll_open": "Открыть Pojarush",
+    "ll_wrong": "Откройте эту страницу из лаунчера: Управление > Опубликовать на сайте.",
+    "ll_done": "Вы вошли как {login}. Нажмите кнопку, чтобы вернуться в лаунчер.",
     "uh_launchers": "Лаунчеры (выберите один или несколько)",
     "uh_needLauncher": "Выберите хотя бы один лаунчер для этого HUD.",
     "hud_launchers": "Работает на",
@@ -1658,6 +1712,12 @@ export const STRINGS = {
     "loginWhy": "Войдите, чтобы загружать моды и HUD. Сайт хранит файлы в небольшом репозитории вашего аккаунта GitHub (pojarush-uploads) и передаёт их боту оттуда."
   },
   ja: {
+    "uh_limit": "サイトにはすでに {n} 個の HUD があり、1 人あたりの上限です。どれかを更新するか削除してください。",
+    "ll_title": "Pojarush にログイン",
+    "ll_why": "ランチャーから離れずに HUD を投稿し、投稿済みのものを確認、更新できるようになります。",
+    "ll_open": "Pojarush を開く",
+    "ll_wrong": "このページはランチャーから開いてください：操作 > サイトに投稿。",
+    "ll_done": "{login} としてログインしました。ボタンをタップしてランチャーに戻ってください。",
     "uh_launchers": "ランチャー（1つ以上選択）",
     "uh_needLauncher": "このHUDには少なくとも1つのランチャーを選択してください。",
     "hud_launchers": "対応ランチャー",
@@ -1790,6 +1850,12 @@ export const STRINGS = {
     "loginWhy": "Mod や HUD を投稿するにはサインインしてください。サイトはファイルをあなたの GitHub アカウントの小さなリポジトリ (pojarush-uploads) に保存し、そこからボットに渡します。"
   },
   ko: {
+    "uh_limit": "사이트에 이미 HUD가 {n}개 있으며, 한 사람당 최대입니다. 하나를 업데이트하거나 삭제하세요.",
+    "ll_title": "Pojarush에 로그인",
+    "ll_why": "런처를 떠나지 않고 HUD를 게시하고, 게시한 HUD를 보고 업데이트할 수 있습니다.",
+    "ll_open": "Pojarush 열기",
+    "ll_wrong": "이 페이지는 런처에서 여세요: 컨트롤 > 사이트에 게시.",
+    "ll_done": "{login}(으)로 로그인했습니다. 버튼을 눌러 런처로 돌아가세요.",
     "uh_launchers": "런처 (하나 이상 선택)",
     "uh_needLauncher": "이 HUD에 대해 런처를 하나 이상 선택하세요.",
     "hud_launchers": "지원 런처",
@@ -1922,6 +1988,12 @@ export const STRINGS = {
     "loginWhy": "모드와 HUD를 올리려면 로그인하세요. 사이트는 파일을 GitHub 계정의 작은 저장소(pojarush-uploads)에 보관하고 거기서 봇에게 전달합니다."
   },
   zh_cn: {
+    "uh_limit": "你在网站上已有 {n} 个 HUD，已达每人上限。请更新或删除其中一个。",
+    "ll_title": "登录 Pojarush",
+    "ll_why": "你可以直接在启动器里发布 HUD、查看已发布的 HUD 并更新它们。",
+    "ll_open": "打开 Pojarush",
+    "ll_wrong": "请从启动器打开此页面：控制 > 发布到网站。",
+    "ll_done": "已登录为 {login}。点击按钮返回启动器。",
     "uh_launchers": "启动器（可多选）",
     "uh_needLauncher": "请至少选择一个此HUD适用的启动器。",
     "hud_launchers": "适用于",
@@ -2054,6 +2126,12 @@ export const STRINGS = {
     "loginWhy": "登录后即可上传模组和 HUD。网站会把文件保存在你 GitHub 账号的小仓库（pojarush-uploads）中，再从那里交给机器人。"
   },
   tr: {
+    "uh_limit": "Sitede zaten {n} HUD'un var, kişi başı en fazla bu kadar olabilir. Birini güncelle ya da sil.",
+    "ll_title": "Pojarush'a giriş yap",
+    "ll_why": "HUD'larını paylaşabilir, paylaştıklarını görebilir ve launcher'dan çıkmadan güncelleyebilirsin.",
+    "ll_open": "Pojarush'u aç",
+    "ll_wrong": "Bu sayfayı launcher'dan aç: Kontroller > Sitede paylaş.",
+    "ll_done": "{login} olarak giriş yapıldı. Launcher'a dönmek için düğmeye dokun.",
     "uh_launchers": "Başlatıcılar (bir veya daha fazla seçin)",
     "uh_needLauncher": "Bu HUD için en az bir başlatıcı seçin.",
     "hud_launchers": "Şununla çalışır",
