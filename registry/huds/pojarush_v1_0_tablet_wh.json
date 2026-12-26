@@ -1,0 +1,33 @@
+{
+  "id": "pojarush_v1_0_tablet_wh",
+  "name": "Pojarush V1.0 [Tablet] (wh)",
+  "summary": "Meu hud pessoal",
+  "description": "um hud pessoal que não tem quase nenhuma diferença pro oficial, apenas com botões novos de Shaders trocar de versão e etc.",
+  "owners": [
+    "WandersTest3"
+  ],
+  "files": {
+    "controls": {
+      "name": "pojarush_v1_0_tablet_wh-5f120f142e.json",
+      "url": "https://github.com/WandersTest3/Pojarush_Test3-Mods/releases/download/site-files/pojarush_v1_0_tablet_wh-5f120f142e.json",
+      "size": 25614,
+      "sha256": "5f120f142e771f4d3c6353ba22f7274f908a9db13e3e5f1d8fdf4181f2dbee36"
+    },
+    "icons": {
+      "name": "pojarush_v1_0_tablet_wh-fe5b64cd10-icons.zip",
+      "url": "https://github.com/WandersTest3/Pojarush_Test3-Mods/releases/download/site-files/pojarush_v1_0_tablet_wh-fe5b64cd10-icons.zip",
+      "size": 21468,
+      "sha256": "fe5b64cd1058ad567aae906082b8643504bf59798ea470ddcd60806506a7b652"
+    }
+  },
+  "launchers": [
+    "pojarush",
+    "cryogenic"
+  ],
+  "previews": [
+    "huds/pojarush_v1_0_tablet_wh/p-22e6ca13d8.webp"
+  ],
+  "thumb": "huds/pojarush_v1_0_tablet_wh/t-9f12e31b94.webp",
+  "created": "2026-12-26T23:28:57Z",
+  "updated": "2026-12-26T23:28:57Z"
+}
