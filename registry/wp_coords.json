@@ -1,0 +1,65 @@
+{
+  "id": "wp_coords",
+  "kind": "mod",
+  "name": "Waypoints & Coords",
+  "summary": "Coordinates in the HUD and waypoints with light bars, saved per world. Pressing M opens the menu. Compass appears when looking up.",
+  "description": "Coordinates in the HUD and waypoints with light bars, saved per world. Pressing M opens the menu. Compass appears when looking up.",
+  "authors": [
+    "David"
+  ],
+  "owners": [
+    "davidpetrukcom-ai"
+  ],
+  "license": "Mod Test3 License V1.0",
+  "versions": [
+    {
+      "version": "1.3.0",
+      "published": "2026-12-27",
+      "changelog": "First Version!",
+      "api": "0.1",
+      "side": "client",
+      "capabilities": [
+        "game-read",
+        "hud",
+        "ui",
+        "input",
+        "render",
+        "storage"
+      ],
+      "api_level": 13,
+      "game": "26.3",
+      "file": {
+        "name": "wp_coords-1.3.0.hmod",
+        "url": "https://github.com/WandersTest3/Pojarush_Test3-Mods/releases/download/site-files/wp_coords-1.3.0.hmod",
+        "size": 28162,
+        "sha256": "d1bf267efa6cf923cdd5cab05653cf34d3a6e3a000b32dcfadb178b137d6ac57"
+      }
+    }
+  ],
+  "site": {
+    "categories": [
+      "utility",
+      "transportation",
+      "hud"
+    ],
+    "icon_file": null,
+    "gallery": [
+      "mods/wp_coords/g-672820445c.webp",
+      "mods/wp_coords/g-7862bc988a.webp",
+      "mods/wp_coords/g-3302107b7d.webp",
+      "mods/wp_coords/g-32193080b2.webp"
+    ],
+    "featured": "mods/wp_coords/g-32193080b2.webp",
+    "banner": "mods/wp_coords/banner-5c0b1e9107.webp",
+    "description_image": null,
+    "like_issue": 49,
+    "min_pojarush": {
+      "1.3.0": "3.0.4"
+    },
+    "code": true,
+    "contact": {},
+    "translations": {},
+    "created": "2026-12-27T22:02:12Z",
+    "updated": "2026-12-27T22:02:12Z"
+  }
+}
