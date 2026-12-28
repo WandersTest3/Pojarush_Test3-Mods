@@ -1,0 +1,51 @@
+{
+  "id": "armor_hud_leve",
+  "kind": "mod",
+  "name": "Armor HUD Leve",
+  "summary": "Mostra a armadura e a durabilidade dela ao lado da barra de itens.",
+  "description": "Mostra a armadura e a durabilidade dela ao lado da barra de itens.",
+  "authors": [
+    "Jogador"
+  ],
+  "owners": [
+    "p29570471-gif"
+  ],
+  "license": "MIT",
+  "versions": [
+    {
+      "version": "1.0.0",
+      "published": "2026-12-28",
+      "api": "0.1",
+      "side": "client",
+      "capabilities": [
+        "render",
+        "game-read"
+      ],
+      "api_level": 24,
+      "game": "26.3",
+      "file": {
+        "name": "armor_hud_leve-1.0.0.hmod",
+        "url": "https://github.com/WandersTest3/Pojarush_Test3-Mods/releases/download/site-files/armor_hud_leve-1.0.0.hmod",
+        "size": 11205,
+        "sha256": "024f79830c45a059d7790b2b716273661de3849684f646cf30abe9ff9817d842"
+      }
+    }
+  ],
+  "site": {
+    "categories": [],
+    "icon_file": null,
+    "gallery": [],
+    "featured": null,
+    "banner": null,
+    "description_image": null,
+    "like_issue": 51,
+    "min_pojarush": {
+      "1.0.0": "3.0.2"
+    },
+    "code": true,
+    "contact": {},
+    "translations": {},
+    "created": "2026-12-28T00:37:36Z",
+    "updated": "2026-12-28T00:37:36Z"
+  }
+}
