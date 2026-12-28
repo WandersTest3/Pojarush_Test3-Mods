@@ -1,0 +1,51 @@
+{
+  "id": "colocar_preciso",
+  "kind": "mod",
+  "name": "Colocar Preciso",
+  "summary": "Segurando usar, coloca um bloco assim que a mira chega em um lugar novo.",
+  "description": "Segurando usar, coloca um bloco assim que a mira chega em um lugar novo.",
+  "authors": [
+    "Jogador"
+  ],
+  "owners": [
+    "p29570471-gif"
+  ],
+  "license": "MIT",
+  "versions": [
+    {
+      "version": "1.0.0",
+      "published": "2026-12-28",
+      "api": "0.1",
+      "side": "client",
+      "capabilities": [
+        "input",
+        "game-read"
+      ],
+      "api_level": 24,
+      "game": "26.3",
+      "file": {
+        "name": "colocar_preciso-1.0.0.hmod",
+        "url": "https://github.com/WandersTest3/Pojarush_Test3-Mods/releases/download/site-files/colocar_preciso-1.0.0.hmod",
+        "size": 9127,
+        "sha256": "a133b14e49a158acc69011e0c6107eb79f0fa030c4ba8dd24f88a3d728493ea4"
+      }
+    }
+  ],
+  "site": {
+    "categories": [],
+    "icon_file": null,
+    "gallery": [],
+    "featured": null,
+    "banner": null,
+    "description_image": null,
+    "like_issue": 55,
+    "min_pojarush": {
+      "1.0.0": "3.0.6"
+    },
+    "code": true,
+    "contact": {},
+    "translations": {},
+    "created": "2026-12-28T19:30:39Z",
+    "updated": "2026-12-28T19:30:39Z"
+  }
+}
