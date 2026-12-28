@@ -13,6 +13,29 @@
   "license": "Mod Test3 License V1.0",
   "versions": [
     {
+      "version": "1.3.1",
+      "published": "2026-12-28",
+      "changelog": "Markers do not disappear when restarting the launcher, and every world marker is saved!",
+      "api": "0.1",
+      "side": "client",
+      "capabilities": [
+        "game-read",
+        "hud",
+        "ui",
+        "input",
+        "render",
+        "storage"
+      ],
+      "api_level": 13,
+      "game": "26.3",
+      "file": {
+        "name": "wp_coords-1.3.1.hmod",
+        "url": "https://github.com/WandersTest3/Pojarush_Test3-Mods/releases/download/site-files/wp_coords-1.3.1.hmod",
+        "size": 28172,
+        "sha256": "dbdccdf5965d45d851b0e8157b49d3abeebbd36370f298f6547f1628477d0f3c"
+      }
+    },
+    {
       "version": "1.3.0",
       "published": "2026-12-27",
       "changelog": "First Version!",
@@ -54,12 +77,13 @@
     "description_image": null,
     "like_issue": 49,
     "min_pojarush": {
-      "1.3.0": "3.0.4"
+      "1.3.0": "3.0.4",
+      "1.3.1": "3.0.4"
     },
     "code": true,
     "contact": {},
     "translations": {},
     "created": "2026-12-27T22:02:12Z",
-    "updated": "2026-12-27T22:02:12Z"
+    "updated": "2026-12-28T10:46:29Z"
   }
 }
