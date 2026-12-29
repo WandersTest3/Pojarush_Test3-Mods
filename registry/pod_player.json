@@ -1,0 +1,65 @@
+{
+  "id": "pod_player",
+  "kind": "mod",
+  "name": "Pod Player",
+  "summary": "Right Shift or a compass opens the gold Pod Player menu. Needs the Pod Music resource pack.",
+  "description": "Right Shift or a compass opens the gold Pod Player menu. Needs the Pod Music resource pack.",
+  "authors": [
+    "User"
+  ],
+  "owners": [
+    "jonastomazdaconceicao-stack"
+  ],
+  "license": "All-Rights-Reserved",
+  "versions": [
+    {
+      "version": "2.0.0",
+      "published": "2026-12-29",
+      "changelog": "Antes só tinha um menu sem funcionalidade agora tem música é menu interativo.",
+      "api": "0.1",
+      "side": "client",
+      "capabilities": [
+        "render",
+        "input",
+        "sound",
+        "command",
+        "ui",
+        "settings",
+        "storage"
+      ],
+      "api_level": 24,
+      "game": "26.3",
+      "file": {
+        "name": "pod_player-2.0.0.hmod",
+        "url": "https://github.com/WandersTest3/Pojarush_Test3-Mods/releases/download/site-files/pod_player-2.0.0.hmod",
+        "size": 51523,
+        "sha256": "a23b98ad1b062557f7fc6ee60e9ca467ae6c4c9a4b76c71bf3b642bf173b6fb4"
+      }
+    }
+  ],
+  "site": {
+    "categories": [
+      "hud",
+      "social"
+    ],
+    "icon_file": "mods/pod_player/icon.png",
+    "gallery": [],
+    "featured": null,
+    "banner": null,
+    "description_image": null,
+    "like_issue": 58,
+    "min_pojarush": {
+      "2.0.0": "3.0.6"
+    },
+    "code": true,
+    "contact": {},
+    "translations": {
+      "pt_br": {
+        "name": "Pod Player",
+        "summary": "Right Shift ou bússola abre o menu dourado do Pod Player. Precisa do pacote de recursos Pod Music."
+      }
+    },
+    "created": "2026-12-29T12:39:12Z",
+    "updated": "2026-12-29T12:39:12Z"
+  }
+}
