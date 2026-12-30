@@ -44,11 +44,15 @@
     ],
     "icon_file": "mods/pod_player/icon.png",
     "gallery": [
-      "mods/pod_player/g-06814f2857.webp"
+      "mods/pod_player/g-7755ed7412.webp",
+      "mods/pod_player/g-0df62e1236.webp",
+      "mods/pod_player/g-f9623b0ed9.webp",
+      "mods/pod_player/g-2f17b165dc.webp",
+      "mods/pod_player/g-fa52ee1ed0.webp"
     ],
     "featured": null,
     "banner": null,
-    "description_image": "mods/pod_player/d-7b0d2c05ed.webp",
+    "description_image": "mods/pod_player/d-0d4f2a52f8.webp",
     "like_issue": 58,
     "min_pojarush": {
       "2.0.0": "3.0.6"
@@ -63,6 +67,6 @@
     },
     "created": "2026-12-29T12:39:12Z",
     "updated": "2026-12-29T12:39:12Z",
-    "edited": "2026-12-29T12:51:40Z"
+    "edited": "2026-12-30T03:17:26Z"
   }
 }
