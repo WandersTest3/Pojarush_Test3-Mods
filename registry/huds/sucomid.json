@@ -1,0 +1,33 @@
+{
+  "id": "sucomid",
+  "name": "sucomid",
+  "summary": "Touch layout in the style of Minecraft: Bedrock Edition, for phones.",
+  "description": "Touch layout in the style of Minecraft: Bedrock Edition, for phones.",
+  "owners": [
+    "josefrancsicodecarvalhocruz-create"
+  ],
+  "files": {
+    "controls": {
+      "name": "sucomid-9341f0f216.json",
+      "url": "https://github.com/WandersTest3/Pojarush_Test3-Mods/releases/download/site-files/sucomid-9341f0f216.json",
+      "size": 29169,
+      "sha256": "9341f0f2161572823de1c19d44fa5b5b9d10e01dab61994a0cb16efa564d85a3"
+    },
+    "icons": {
+      "name": "sucomid-606e350bc5-icons.zip",
+      "url": "https://github.com/WandersTest3/Pojarush_Test3-Mods/releases/download/site-files/sucomid-606e350bc5-icons.zip",
+      "size": 19876,
+      "sha256": "606e350bc526797d7ff6cfcd5f39779201a9da6b2c28dfa7d43b30c7d6291f5a"
+    }
+  },
+  "launchers": [
+    "pojarush",
+    "cryogenic"
+  ],
+  "previews": [
+    "huds/sucomid/p-b646987f1b.webp"
+  ],
+  "thumb": "huds/sucomid/t-487b9d873c.webp",
+  "created": "2026-12-30T03:16:51Z",
+  "updated": "2026-12-30T03:16:51Z"
+}
