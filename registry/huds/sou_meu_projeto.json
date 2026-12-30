@@ -1,0 +1,27 @@
+{
+  "id": "sou_meu_projeto",
+  "name": "Sou meu projeto",
+  "summary": "Oiiiiiii",
+  "description": "",
+  "owners": [
+    "japinl"
+  ],
+  "files": {
+    "controls": {
+      "name": "sou_meu_projeto-29076cb66b.json",
+      "url": "https://github.com/WandersTest3/Pojarush_Test3-Mods/releases/download/site-files/sou_meu_projeto-29076cb66b.json",
+      "size": 24795,
+      "sha256": "29076cb66b66f5f791db27edd177227d065b06771fe2a99c028189bc0457f2be"
+    },
+    "icons": null
+  },
+  "launchers": [
+    "cryogenic"
+  ],
+  "previews": [
+    "huds/sou_meu_projeto/p-db6c2af7fc.webp"
+  ],
+  "thumb": "huds/sou_meu_projeto/t-a92394d667.webp",
+  "created": "2026-12-30T23:56:21Z",
+  "updated": "2026-12-30T23:56:21Z"
+}
