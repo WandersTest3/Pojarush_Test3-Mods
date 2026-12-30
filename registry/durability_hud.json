@@ -1,0 +1,58 @@
+{
+  "id": "durability_hud",
+  "kind": "mod",
+  "name": "Durability HUD",
+  "summary": "HUD da armadura e dos itens nas duas mãos, com posição ajustável.",
+  "description": "HUD da armadura e dos itens nas duas mãos, com posição ajustável.",
+  "authors": [
+    "Sucom1d"
+  ],
+  "owners": [
+    "josefrancsicodecarvalhocruz-create"
+  ],
+  "license": "MIT",
+  "versions": [
+    {
+      "version": "1.1.0",
+      "published": "2026-12-30",
+      "api": "0.2",
+      "side": "client",
+      "capabilities": [
+        "registries"
+      ],
+      "game": "26.3",
+      "file": {
+        "name": "durability_hud-1.1.0.hmod",
+        "url": "https://github.com/WandersTest3/Pojarush_Test3-Mods/releases/download/site-files/durability_hud-1.1.0.hmod",
+        "size": 4163544,
+        "sha256": "adc937b8aae7d4db82ac4929fbd7ab4a322d34185ad0487957692264c822a0e8"
+      }
+    }
+  ],
+  "site": {
+    "categories": [
+      "hud",
+      "utility"
+    ],
+    "icon_file": "mods/durability_hud/icon.png",
+    "gallery": [
+      "mods/durability_hud/g-ca22a50bf6.webp",
+      "mods/durability_hud/g-ef13b4865d.webp",
+      "mods/durability_hud/g-3ba7b13d03.webp",
+      "mods/durability_hud/g-1d60147e95.webp",
+      "mods/durability_hud/g-53914a6bf8.webp"
+    ],
+    "featured": null,
+    "banner": null,
+    "description_image": "mods/durability_hud/d-9bbcbef7cd.webp",
+    "like_issue": 67,
+    "min_pojarush": {
+      "1.1.0": "3.0.6"
+    },
+    "code": true,
+    "contact": {},
+    "translations": {},
+    "created": "2026-12-30T10:42:17Z",
+    "updated": "2026-12-30T10:42:17Z"
+  }
+}
