@@ -1,0 +1,33 @@
+{
+  "id": "meu_clone",
+  "name": "meu clone",
+  "summary": "Pojarush's default touch layout for phones.",
+  "description": "Pojarush's default touch layout for phones.",
+  "owners": [
+    "japinl"
+  ],
+  "files": {
+    "controls": {
+      "name": "meu_clone-79d9049650.json",
+      "url": "https://github.com/WandersTest3/Pojarush_Test3-Mods/releases/download/site-files/meu_clone-79d9049650.json",
+      "size": 23728,
+      "sha256": "79d9049650a7eafb2309a560ef199f4fb3c8080040e266394f51cbaa15d2cbdb"
+    },
+    "icons": {
+      "name": "meu_clone-63b8acdb6a-icons.zip",
+      "url": "https://github.com/WandersTest3/Pojarush_Test3-Mods/releases/download/site-files/meu_clone-63b8acdb6a-icons.zip",
+      "size": 19816,
+      "sha256": "63b8acdb6a72a7d6ab22278899bbd1cf4c948ab6775b2b0001d678f938dd8990"
+    }
+  },
+  "launchers": [
+    "pojarush",
+    "cryogenic"
+  ],
+  "previews": [
+    "huds/meu_clone/p-1156b2d759.webp"
+  ],
+  "thumb": "huds/meu_clone/t-c7b0856c08.webp",
+  "created": "2026-12-30T23:57:36Z",
+  "updated": "2026-12-30T23:57:36Z"
+}
