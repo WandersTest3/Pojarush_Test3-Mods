@@ -1,0 +1,28 @@
+{
+  "id": "pojarush",
+  "name": "(Pojarush)",
+  "summary": "Pojarush HUD compatible with CryogenicLauncher",
+  "description": "Pojarush HUD compatible with CryogenicLauncher",
+  "owners": [
+    "japinl"
+  ],
+  "files": {
+    "controls": {
+      "name": "pojarush-ebf9f8acef.json",
+      "url": "https://github.com/WandersTest3/Pojarush_Test3-Mods/releases/download/site-files/pojarush-ebf9f8acef.json",
+      "size": 19963,
+      "sha256": "ebf9f8acefdf647ad2670d1a48df0c8a89537facd6072bb5fd84b0f31fd944c8"
+    },
+    "icons": null
+  },
+  "launchers": [
+    "pojarush",
+    "cryogenic"
+  ],
+  "previews": [
+    "huds/pojarush/p-53993143ae.webp"
+  ],
+  "thumb": "huds/pojarush/t-49cf4a92e3.webp",
+  "created": "2026-12-30T23:51:54Z",
+  "updated": "2026-12-30T23:51:54Z"
+}
