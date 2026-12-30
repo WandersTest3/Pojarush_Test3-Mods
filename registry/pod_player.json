@@ -1,0 +1,73 @@
+{
+  "id": "pod_player",
+  "kind": "mod",
+  "name": "Pod Player",
+  "summary": "Oi pessoal eu desenvolvi um mod chamado pod music o propósito dele é executar músicas no proprio jogo sem precisar ver menu do pojarush.",
+  "description": "Oi pessoal eu desenvolvi um mod chamado pod music o propósito dele é executar músicas  no proprio jogo sem precisar ver menu do pojarush\nEle vem com as músicas mais comuns do próprio Mine é eu adicionei umas músicas base pra começar no futuro acho q vou colocar lirycs pra ficar mais bonito.",
+  "authors": [
+    "User"
+  ],
+  "owners": [
+    "jonastomazdaconceicao-stack"
+  ],
+  "license": "All-Rights-Reserved",
+  "versions": [
+    {
+      "version": "6.0.0",
+      "published": "2026-12-30",
+      "changelog": "Tudo",
+      "api": "0.1",
+      "side": "client",
+      "capabilities": [
+        "render",
+        "input",
+        "sound",
+        "command",
+        "ui",
+        "settings",
+        "storage",
+        "game-read"
+      ],
+      "api_level": 24,
+      "game": "26.3",
+      "file": {
+        "name": "pod_player-6.0.0.hmod",
+        "url": "https://github.com/WandersTest3/Pojarush_Test3-Mods/releases/download/site-files/pod_player-6.0.0.hmod",
+        "size": 78890,
+        "sha256": "39daf5a8a0f177cbc37beea6fdb9985d9547aaa9f2d796391de1932d408af395"
+      }
+    }
+  ],
+  "site": {
+    "categories": [
+      "hud",
+      "social",
+      "utility"
+    ],
+    "icon_file": "mods/pod_player/icon.png",
+    "gallery": [
+      "mods/pod_player/g-0df62e1236.webp",
+      "mods/pod_player/g-f9623b0ed9.webp",
+      "mods/pod_player/g-2f17b165dc.webp",
+      "mods/pod_player/g-fa52ee1ed0.webp",
+      "mods/pod_player/g-7f9cf9036b.webp"
+    ],
+    "featured": null,
+    "banner": null,
+    "description_image": "mods/pod_player/d-0d4f2a52f8.webp",
+    "like_issue": 64,
+    "min_pojarush": {
+      "6.0.0": "3.0.6"
+    },
+    "code": true,
+    "contact": {},
+    "translations": {
+      "pt_br": {
+        "name": "Pod Player",
+        "summary": "Right Shift ou bússola abre o menu do Pod Player com letra flutuando no mundo. Precisa do pacote de recursos Pod Music."
+      }
+    },
+    "created": "2026-12-30T03:21:24Z",
+    "updated": "2026-12-30T03:21:24Z"
+  }
+}
