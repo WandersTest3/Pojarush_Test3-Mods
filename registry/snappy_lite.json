@@ -1,0 +1,60 @@
+{
+  "id": "snappy_lite",
+  "kind": "mod",
+  "name": "Snappy Lite",
+  "summary": "Placed blocks wobble and broken blocks shrink away. Idea from Snappy Blocks by Profet (modrinth.com/user/Profet).",
+  "description": "(THIS MOD IS A REPLICA OF SNAPPY BLOCK IN JAVA MADE IN RUST!!) Placed blocks wobble and broken blocks shrink away.",
+  "authors": [
+    "Me",
+    "Profet (original idea: Snappy Blocks)"
+  ],
+  "owners": [
+    "SummerAbol"
+  ],
+  "license": "All Rights Reserved",
+  "versions": [
+    {
+      "version": "0.10.0",
+      "published": "2027-01-01",
+      "api": "0.1",
+      "side": "client",
+      "capabilities": [
+        "game-read",
+        "render",
+        "input",
+        "ui",
+        "storage"
+      ],
+      "api_level": 30,
+      "game": "26.3",
+      "file": {
+        "name": "snappy_lite-0.10.0.hmod",
+        "url": "https://github.com/WandersTest3/Pojarush_Test3-Mods/releases/download/site-files/snappy_lite-0.10.0.hmod",
+        "size": 61265,
+        "sha256": "324163f6c6bfb2ae785487a26baeb1abf0dc493c2a531e3c33ced9bc954c495c"
+      }
+    }
+  ],
+  "site": {
+    "categories": [
+      "mobs",
+      "utility"
+    ],
+    "icon_file": null,
+    "gallery": [
+      "mods/snappy_lite/g-379e4d438e.webp"
+    ],
+    "featured": null,
+    "banner": null,
+    "description_image": null,
+    "like_issue": 73,
+    "min_pojarush": {
+      "0.10.0": "3.0.6"
+    },
+    "code": true,
+    "contact": {},
+    "translations": {},
+    "created": "2027-01-01T01:55:54Z",
+    "updated": "2027-01-01T01:55:54Z"
+  }
+}
