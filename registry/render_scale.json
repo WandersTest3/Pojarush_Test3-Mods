@@ -1,0 +1,53 @@
+{
+  "id": "render_scale",
+  "kind": "mod",
+  "name": "Render Scale",
+  "summary": "Draws the world at a lower resolution and leaves the HUD and menus as they are. Idea from RenderScale by Zelo101.",
+  "description": "Draws the world at a lower resolution and leaves the HUD and menus as they are. Idea from RenderScale by Zelo101.",
+  "authors": [
+    "Me",
+    "Zelo101 (original idea: RenderScale)"
+  ],
+  "owners": [
+    "SummerAbol"
+  ],
+  "license": "MIT",
+  "versions": [
+    {
+      "version": "1.1.0",
+      "published": "2027-01-01",
+      "api": "0.1",
+      "side": "client",
+      "capabilities": [
+        "render",
+        "ui",
+        "storage"
+      ],
+      "api_level": 30,
+      "game": "26.3",
+      "file": {
+        "name": "render_scale-1.1.0.hmod",
+        "url": "https://github.com/WandersTest3/Pojarush_Test3-Mods/releases/download/site-files/render_scale-1.1.0.hmod",
+        "size": 11822,
+        "sha256": "9d76d294b9854af65d951d6da40447e3548a794b9784f07b39c0b8600f40e1a5"
+      }
+    }
+  ],
+  "site": {
+    "categories": [],
+    "icon_file": null,
+    "gallery": [],
+    "featured": null,
+    "banner": null,
+    "description_image": null,
+    "like_issue": 75,
+    "min_pojarush": {
+      "1.1.0": "3.0.6"
+    },
+    "code": true,
+    "contact": {},
+    "translations": {},
+    "created": "2027-01-01T02:06:35Z",
+    "updated": "2027-01-01T02:06:35Z"
+  }
+}
