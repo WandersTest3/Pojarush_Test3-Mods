@@ -1,0 +1,55 @@
+{
+  "id": "my_tool_swap",
+  "kind": "mod",
+  "name": "My Tool Swap",
+  "summary": "Picks the right hotbar tool while you mine or fight. Changed from ToolSwap by MelanX (Apache 2.0).",
+  "description": "Picks the right hotbar tool while you mine or fight.",
+  "authors": [
+    "MelanX",
+    "Me"
+  ],
+  "owners": [
+    "SummerAbol"
+  ],
+  "license": "Apache-2.0",
+  "versions": [
+    {
+      "version": "2.0.0",
+      "published": "2027-01-01",
+      "api": "0.1",
+      "side": "client",
+      "capabilities": [
+        "game-read",
+        "input",
+        "ui",
+        "storage",
+        "chat"
+      ],
+      "api_level": 24,
+      "game": "26.3",
+      "file": {
+        "name": "my_tool_swap-2.0.0.hmod",
+        "url": "https://github.com/WandersTest3/Pojarush_Test3-Mods/releases/download/site-files/my_tool_swap-2.0.0.hmod",
+        "size": 26711,
+        "sha256": "751c468bee1f970454e193fe8bf19a23b880afa471312cc85b9691696664b5ad"
+      }
+    }
+  ],
+  "site": {
+    "categories": [],
+    "icon_file": null,
+    "gallery": [],
+    "featured": null,
+    "banner": null,
+    "description_image": null,
+    "like_issue": 79,
+    "min_pojarush": {
+      "2.0.0": "3.0.6"
+    },
+    "code": true,
+    "contact": {},
+    "translations": {},
+    "created": "2027-01-01T02:17:18Z",
+    "updated": "2027-01-01T02:17:18Z"
+  }
+}
