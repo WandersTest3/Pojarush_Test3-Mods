@@ -1,0 +1,49 @@
+{
+  "id": "my_freecam",
+  "kind": "mod",
+  "name": "My Freecam",
+  "summary": "Fly the camera while your player stays put. Toggle with F4 or /freecam.",
+  "description": "Fly the camera while your player stays put. Toggle with F4 or /freecam. Also you can change the kwybinds in the mods settings",
+  "authors": [
+    "Me"
+  ],
+  "owners": [
+    "SummerAbol"
+  ],
+  "license": "MIT",
+  "versions": [
+    {
+      "version": "1.0.0",
+      "published": "2027-01-01",
+      "api": "0.2",
+      "side": "client",
+      "capabilities": [
+        "registries"
+      ],
+      "game": "26.3",
+      "file": {
+        "name": "my_freecam-1.0.0.hmod",
+        "url": "https://github.com/WandersTest3/Pojarush_Test3-Mods/releases/download/site-files/my_freecam-1.0.0.hmod",
+        "size": 4562231,
+        "sha256": "bafc4b84d840bfe1a964a6fa895feab0be359083c25cea966b9219d7f48cac05"
+      }
+    }
+  ],
+  "site": {
+    "categories": [],
+    "icon_file": null,
+    "gallery": [],
+    "featured": null,
+    "banner": null,
+    "description_image": null,
+    "like_issue": 89,
+    "min_pojarush": {
+      "1.0.0": "3.0.6"
+    },
+    "code": true,
+    "contact": {},
+    "translations": {},
+    "created": "2027-01-01T02:33:10Z",
+    "updated": "2027-01-01T02:33:10Z"
+  }
+}
