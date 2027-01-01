@@ -2,7 +2,7 @@
   "id": "durability_hud",
   "kind": "mod",
   "name": "Durability HUD",
-  "summary": "HUD da armadura e dos itens nas duas mãos, com posição ajustável.",
+  "summary": "HUD da armadura e dos itens nas duas mãos, com posição ajustável. Adicionado na 1.2.0 tamanho ajustável do hid de durabilidade na tela!",
   "description": "HUD da armadura e dos itens nas duas mãos, com posição ajustável.",
   "authors": [
     "Sucom1d"
@@ -12,6 +12,22 @@
   ],
   "license": "MIT",
   "versions": [
+    {
+      "version": "1.2.0",
+      "published": "2027-01-01",
+      "api": "0.2",
+      "side": "client",
+      "capabilities": [
+        "registries"
+      ],
+      "game": "26.3",
+      "file": {
+        "name": "durability_hud-1.2.0.hmod",
+        "url": "https://github.com/WandersTest3/Pojarush_Test3-Mods/releases/download/site-files/durability_hud-1.2.0.hmod",
+        "size": 4163637,
+        "sha256": "39bc570e12c8b601535aac657fdf0dff7fea8deb78eea25bd3a270809bb66286"
+      }
+    },
     {
       "version": "1.1.0",
       "published": "2026-12-30",
@@ -47,12 +63,13 @@
     "description_image": "mods/durability_hud/d-9bbcbef7cd.webp",
     "like_issue": 67,
     "min_pojarush": {
-      "1.1.0": "3.0.6"
+      "1.1.0": "3.0.6",
+      "1.2.0": "3.0.6"
     },
     "code": true,
     "contact": {},
     "translations": {},
     "created": "2026-12-30T10:42:17Z",
-    "updated": "2026-12-30T10:42:17Z"
+    "updated": "2027-01-01T00:28:07Z"
   }
 }
