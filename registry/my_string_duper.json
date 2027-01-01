@@ -1,0 +1,49 @@
+{
+  "id": "my_string_duper",
+  "kind": "mod",
+  "name": "My String Duper",
+  "summary": "A tripwire touched by water, powered by a lever on a block above an open trapdoor, drops 4 strings a second.",
+  "description": "A tripwire touched by water, powered by a lever on a block above an open trapdoor, drops 4 strings a second.",
+  "authors": [
+    "Me"
+  ],
+  "owners": [
+    "SummerAbol"
+  ],
+  "license": "CC0-1.0",
+  "versions": [
+    {
+      "version": "1.0.2",
+      "published": "2027-01-01",
+      "api": "0.2",
+      "side": "server",
+      "capabilities": [
+        "registries"
+      ],
+      "game": "26.3",
+      "file": {
+        "name": "my_string_duper-1.0.2.hmod",
+        "url": "https://github.com/WandersTest3/Pojarush_Test3-Mods/releases/download/site-files/my_string_duper-1.0.2.hmod",
+        "size": 4169321,
+        "sha256": "22b59659d738db8a090097642a2208262de465c810390bb5d011fba015fca195"
+      }
+    }
+  ],
+  "site": {
+    "categories": [],
+    "icon_file": null,
+    "gallery": [],
+    "featured": null,
+    "banner": null,
+    "description_image": null,
+    "like_issue": 82,
+    "min_pojarush": {
+      "1.0.2": "3.0.6"
+    },
+    "code": true,
+    "contact": {},
+    "translations": {},
+    "created": "2027-01-01T02:20:31Z",
+    "updated": "2027-01-01T02:20:31Z"
+  }
+}
