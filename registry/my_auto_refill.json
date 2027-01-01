@@ -1,0 +1,52 @@
+{
+  "id": "my_auto_refill",
+  "kind": "mod",
+  "name": "My Auto Refill",
+  "summary": "Restocks your hand and totem from your inventory. Ported from Auto Refill (MIT).",
+  "description": "Restocks your hand and totem from your inventory. Ported from Auto Refill (MIT).",
+  "authors": [
+    "奶糖也不是很甜",
+    "Me"
+  ],
+  "owners": [
+    "SummerAbol"
+  ],
+  "license": "MIT",
+  "versions": [
+    {
+      "version": "2.0.0",
+      "published": "2027-01-01",
+      "api": "0.1",
+      "side": "client",
+      "capabilities": [
+        "game-read",
+        "input"
+      ],
+      "api_level": 24,
+      "game": "26.3",
+      "file": {
+        "name": "my_auto_refill-2.0.0.hmod",
+        "url": "https://github.com/WandersTest3/Pojarush_Test3-Mods/releases/download/site-files/my_auto_refill-2.0.0.hmod",
+        "size": 9962,
+        "sha256": "1888a7387066fbd99e4bc94f16814389494dee1e4b0d889c6a6274acf3b802d1"
+      }
+    }
+  ],
+  "site": {
+    "categories": [],
+    "icon_file": null,
+    "gallery": [],
+    "featured": null,
+    "banner": null,
+    "description_image": null,
+    "like_issue": 85,
+    "min_pojarush": {
+      "2.0.0": "3.0.6"
+    },
+    "code": true,
+    "contact": {},
+    "translations": {},
+    "created": "2027-01-01T02:23:33Z",
+    "updated": "2027-01-01T02:23:33Z"
+  }
+}
