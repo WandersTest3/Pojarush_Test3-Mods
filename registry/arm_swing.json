@@ -1,0 +1,56 @@
+{
+  "id": "arm_swing",
+  "kind": "mod",
+  "name": "Arm Swing",
+  "summary": "Arm holding items with bob, bounce, sway, swings, tool inspects and hand size and position settings.",
+  "description": "(THIS MOD IS A REPLICA OF PUNCHY MOD ON JAVA BUILD IN RUST!) Arm holding items with bob, bounce, sway, swings, tool inspects and hand size and position settings. TO INSPECT TOOLS YOU MUST PRESS N",
+  "authors": [
+    "Me"
+  ],
+  "owners": [
+    "SummerAbol"
+  ],
+  "license": "All Rights Reserved",
+  "versions": [
+    {
+      "version": "2.0.1",
+      "published": "2027-01-01",
+      "api": "0.1",
+      "side": "client",
+      "capabilities": [
+        "game-read",
+        "render",
+        "input",
+        "ui",
+        "storage"
+      ],
+      "api_level": 30,
+      "game": "26.3",
+      "file": {
+        "name": "arm_swing-2.0.1.hmod",
+        "url": "https://github.com/WandersTest3/Pojarush_Test3-Mods/releases/download/site-files/arm_swing-2.0.1.hmod",
+        "size": 45031,
+        "sha256": "98475f485de7f008ed7b1a89ed05f674cb20286e7999640a915d3faff28dee60"
+      }
+    }
+  ],
+  "site": {
+    "categories": [],
+    "icon_file": null,
+    "gallery": [
+      "mods/arm_swing/g-1dcb02e4c3.webp"
+    ],
+    "featured": null,
+    "banner": null,
+    "description_image": null,
+    "like_issue": 77,
+    "min_pojarush": {
+      "2.0.1": "3.0.6"
+    },
+    "code": true,
+    "contact": {},
+    "translations": {},
+    "created": "2027-01-01T02:12:43Z",
+    "updated": "2027-01-01T02:12:43Z"
+  }
+}
