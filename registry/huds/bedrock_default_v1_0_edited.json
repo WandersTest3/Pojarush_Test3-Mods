@@ -1,0 +1,33 @@
+{
+  "id": "bedrock_default_v1_0_edited",
+  "name": "Bedrock Default V1.0 (edited)",
+  "summary": "Touch layout in the style of Minecraft: Bedrock Edition, for phones.",
+  "description": "Touch layout in the style of Minecraft: Bedrock Edition, for phones.",
+  "owners": [
+    "binhca100868-arch"
+  ],
+  "files": {
+    "controls": {
+      "name": "bedrock_default_v1_0_edited-f8cc62b1fb.json",
+      "url": "https://github.com/WandersTest3/Pojarush_Test3-Mods/releases/download/site-files/bedrock_default_v1_0_edited-f8cc62b1fb.json",
+      "size": 28031,
+      "sha256": "f8cc62b1fb3d5560cc23dc0918a61153f07517023143fa3d54564e03d6243d64"
+    },
+    "icons": {
+      "name": "bedrock_default_v1_0_edited-1a98891e6f-icons.zip",
+      "url": "https://github.com/WandersTest3/Pojarush_Test3-Mods/releases/download/site-files/bedrock_default_v1_0_edited-1a98891e6f-icons.zip",
+      "size": 14281,
+      "sha256": "1a98891e6fc193502595432e9becfe14c49d69e3cf39c511144531f780a1ad45"
+    }
+  },
+  "launchers": [
+    "pojarush",
+    "cryogenic"
+  ],
+  "previews": [
+    "huds/bedrock_default_v1_0_edited/p-8d29eff321.webp"
+  ],
+  "thumb": "huds/bedrock_default_v1_0_edited/t-7b54c7ab17.webp",
+  "created": "2027-01-01T12:02:50Z",
+  "updated": "2027-01-01T12:02:50Z"
+}
