@@ -1,0 +1,50 @@
+{
+  "id": "my_fast_smelt",
+  "kind": "mod",
+  "name": "My Fast Smelt",
+  "summary": "Furnaces, blast furnaces, smokers and campfires cook almost at once. Based on Fast Smelt by moonbrooke (MIT).",
+  "description": "Furnaces, blast furnaces, smokers and campfires cook almost at once. Based on Fast Smelt by moonbrooke (MIT).",
+  "authors": [
+    "moonbrooke",
+    "Me"
+  ],
+  "owners": [
+    "SummerAbol"
+  ],
+  "license": "MIT",
+  "versions": [
+    {
+      "version": "1.0.0",
+      "published": "2027-01-01",
+      "api": "0.2",
+      "side": "server",
+      "capabilities": [
+        "registries"
+      ],
+      "game": "26.3",
+      "file": {
+        "name": "my_fast_smelt-1.0.0.hmod",
+        "url": "https://github.com/WandersTest3/Pojarush_Test3-Mods/releases/download/site-files/my_fast_smelt-1.0.0.hmod",
+        "size": 4157820,
+        "sha256": "1f9bb31f7327a6c168da891b542c834db6e3427e98dada6e87db55323c4c238b"
+      }
+    }
+  ],
+  "site": {
+    "categories": [],
+    "icon_file": null,
+    "gallery": [],
+    "featured": null,
+    "banner": null,
+    "description_image": null,
+    "like_issue": 87,
+    "min_pojarush": {
+      "1.0.0": "3.0.6"
+    },
+    "code": true,
+    "contact": {},
+    "translations": {},
+    "created": "2027-01-01T02:28:52Z",
+    "updated": "2027-01-01T02:28:52Z"
+  }
+}
