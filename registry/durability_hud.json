@@ -2,8 +2,8 @@
   "id": "durability_hud",
   "kind": "mod",
   "name": "Durability HUD",
-  "summary": "HUD da armadura e dos itens nas duas mãos, com posição ajustável. Adicionado na 1.2.0 tamanho ajustável do hid de durabilidade na tela!",
-  "description": "HUD da armadura e dos itens nas duas mãos, com posição ajustável.",
+  "summary": "HUD da armadura e dos itens nas duas mãos, com posição ajustável. Adicionado na 1.2.0 tamanho ajustável do hid de durabilidade na tela! Aperte \"J\" para o menu.",
+  "description": "HUD da armadura e dos itens nas duas mãos, com posição ajustável. Mostra quantidade de itens totais fo bloco que esta na sua mão. Funciona com blocos totens e poções. Aperte \"J\" Para o menu de configurações do mod",
   "authors": [
     "Sucom1d"
   ],
@@ -12,6 +12,23 @@
   ],
   "license": "MIT",
   "versions": [
+    {
+      "version": "1.4.0",
+      "published": "2027-01-02",
+      "changelog": "Bugs arrumados e adicionado contagem total de blocos do inventário a mão secundária e primária, tambem adição de um painel apertando a tecla \"J\"",
+      "api": "0.2",
+      "side": "client",
+      "capabilities": [
+        "registries"
+      ],
+      "game": "26.3",
+      "file": {
+        "name": "durability_hud-1.4.0.hmod",
+        "url": "https://github.com/WandersTest3/Pojarush_Test3-Mods/releases/download/site-files/durability_hud-1.4.0.hmod",
+        "size": 4170910,
+        "sha256": "b07270c6ea8326e6c4c6c35ee0b87b7ecb9559345e580a042d3174880dd86b96"
+      }
+    },
     {
       "version": "1.2.0",
       "published": "2027-01-01",
@@ -52,11 +69,11 @@
     ],
     "icon_file": "mods/durability_hud/icon.png",
     "gallery": [
-      "mods/durability_hud/g-ca22a50bf6.webp",
       "mods/durability_hud/g-ef13b4865d.webp",
-      "mods/durability_hud/g-3ba7b13d03.webp",
       "mods/durability_hud/g-1d60147e95.webp",
-      "mods/durability_hud/g-53914a6bf8.webp"
+      "mods/durability_hud/g-f311adbc59.webp",
+      "mods/durability_hud/g-3a378a396a.webp",
+      "mods/durability_hud/g-711317d5b0.webp"
     ],
     "featured": null,
     "banner": null,
@@ -64,12 +81,13 @@
     "like_issue": 67,
     "min_pojarush": {
       "1.1.0": "3.0.6",
-      "1.2.0": "3.0.6"
+      "1.2.0": "3.0.6",
+      "1.4.0": "3.0.6"
     },
     "code": true,
     "contact": {},
     "translations": {},
     "created": "2026-12-30T10:42:17Z",
-    "updated": "2027-01-01T00:28:07Z"
+    "updated": "2027-01-02T03:28:47Z"
   }
 }
